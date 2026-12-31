@@ -1,0 +1,7 @@
+{
+  "name": "bella-stamp-book",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": ".", "binding": "ASSETS" },
+  "d1_databases": [{ "binding": "DB", "database_name": "bella-stamp-book" }]
+}

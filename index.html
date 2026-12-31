@@ -126,6 +126,7 @@ footer{border-top:1px dashed #dacbb7;padding-top:10px;margin-top:20px}
 #flip button{font-size:24px;min-width:48px;min-height:44px}
 dialog .st{max-width:240px;margin:8px auto}
 dialog p{color:#6b5443;font-size:15px;line-height:1.7}
+#pass{max-width:260px;width:90%;font-size:16px;padding:11px 14px;margin:4px 0 8px;border:1.5px solid #cdbb9c;border-radius:12px;background:#fff}#status button{padding:4px 8px;color:#376853;text-decoration:underline;font-size:12px;min-height:32px}
 dialog .go{background:#527965;color:#fff;padding:10px 22px;min-height:44px}
 .reveal .st{animation:slap .55s backwards}
 .reveal.many{display:flex;flex-wrap:wrap;justify-content:center;gap:0 14px}.reveal.many>div{width:42%}.reveal p{margin:4px 0 10px}
@@ -297,6 +298,7 @@ function stamp(i){
  if(last!==now()){last=now();pick(last);return say('跨日囉，請再選一次')}
  const a=day+i,j=data.indexOf(a),before=inventory()
  clearTimeout(timer);$('toast').textContent=''
+ queueOp(a,j>=0?0:1)
  if(j>=0)data.splice(j,1)
  else{data.push(a);if(navigator.vibrate)setTimeout(()=>navigator.vibrate(18),mode?0:360)}
  save();draw(a)
@@ -313,6 +315,44 @@ function stamp(i){
 }
 $('backup').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='Sunlight-'+now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
 $('restore').onclick=()=>$('file').click()
-$('file').onchange=async e=>{try{let arr=JSON.parse(await e.target.files[0].text());if(!Array.isArray(arr)||!arr.every(a=>typeof a==='string'&&/^\d{4}-\d\d-\d\d[0-3]$/.test(a)&&a.slice(0,10)<=now()&&new Date(a.slice(0,10)).toISOString().startsWith(a.slice(0,10))))throw Error();data=[...new Set([...data,...arr])];p=undefined;save();draw();say('已合併紀錄')}catch{say('請選擇集章冊的備份檔')}e.target.value=''}
+$('file').onchange=async e=>{try{let arr=JSON.parse(await e.target.files[0].text());if(!Array.isArray(arr)||!arr.every(a=>typeof a==='string'&&/^\d{4}-\d\d-\d\d[0-3]$/.test(a)&&a.slice(0,10)<=now()&&new Date(a.slice(0,10)).toISOString().startsWith(a.slice(0,10))))throw Error();arr.forEach(a=>data.includes(a)||queueOp(a,1));data=[...new Set([...data,...arr])];p=undefined;save();draw();say('已合併紀錄')}catch{say('請選擇集章冊的備份檔')}e.target.value=''}
+// ---- 雲端同步（放在 Cloudflare 時才會啟用，直接開檔案就是單機版）----
+// 還沒送出的變更記在 queue，斷線也能蓋章，連上後補傳
+const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{return null}}
+let cloud=false,syncing=false,again=false,queue={}
+try{queue=JSON.parse(store('sunlight.queue')||'{}')}catch{}
+function queueOp(a,on){queue[a]=on;store('sunlight.queue',JSON.stringify(queue));if(cloud)setTimeout(sync)}
+function cloudNote(text,button){$('status').innerHTML=text+(button?' <button onclick="askPass()">'+button+'</button>':'')}
+function askPass(wrong){
+ show('<h2>開啟同步</h2><p>'+(wrong?'密語不對，再試一次。':'輸入你設定的通關密語，這台裝置只要輸入一次。')+'</p><form id=passform><input id=pass type=password autocomplete=current-password aria-label="通關密語" required><br><button class=go>開始同步</button></form>')
+ $('passform').onsubmit=e=>{e.preventDefault();store('sunlight.pass',$('pass').value);$('modal').close();sync()}
+}
+async function sync(){
+ if(syncing){again=true;return}
+ syncing=true
+ const pass=store('sunlight.pass'),first=!store('sunlight.linked')
+ // 第一次連線：把這台原有的章一起帶上去
+ if(pass&&first)data.forEach(a=>{if(!(a in queue))queue[a]=1})
+ const sent={...queue}
+ try{
+  const res=await fetch('api/sync',{method:'POST',headers:{Authorization:'Bearer '+encodeURIComponent(pass||'')},body:JSON.stringify({ops:pass?sent:{}})})
+  const type=res.headers.get('Content-Type')||''
+  if(!type.includes('json'))return
+  cloud=true
+  if(res.status===401){store('sunlight.pass',null);cloudNote('還沒開啟同步，紀錄先存在這台裝置。','輸入通關密語');if(pass)askPass(true);return}
+  if(res.status===503)return cloudNote('還沒設定通關密語（PASSCODE，至少 12 個字）。')
+  if(!res.ok)throw Error()
+  const list=(await res.json()).data
+  Object.keys(sent).forEach(k=>{if(queue[k]===sent[k])delete queue[k]})
+  const pending=Object.entries(queue),next=list.filter(a=>queue[a]!==0)
+  pending.forEach(([a,on])=>{if(on&&!next.includes(a))next.push(a)})
+  store('sunlight.queue',JSON.stringify(queue));store('sunlight.linked','1')
+  const changed=[...next].sort().join()!==[...data].sort().join()
+  data=next;save();if(changed&&!$('modal').open)draw()
+  cloudNote('已同步 · '+new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'}))
+ }catch{if(cloud)cloudNote('目前離線，章先存在這台，連上後會自動補傳。')}
+ finally{syncing=false;if(again){again=false;sync()}}
+}
+if(location.protocol.startsWith('http')){sync();addEventListener('online',sync);document.addEventListener('visibilitychange',()=>document.hidden||sync())}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&last!==now()&&!$('modal').open){last=now();view(0)}});setInterval(()=>{if(last!==now()&&!$('modal').open){last=now();view(0)}},30000);draw()
 </script></html>

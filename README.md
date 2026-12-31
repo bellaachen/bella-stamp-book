@@ -9,3 +9,7 @@
 貼紙簿共 28 款：21 款一般貼紙依序收集，7 款隱藏貼紙要靠線索解鎖。貼紙圖在 index.html 的 ART 陣列，隱藏款的線索和條件在 rares。
 
 直接開啟 index.html 也能使用單機版。單機版只儲存在目前瀏覽器，匯出備份後可在私人版匯入。請勿提交個人備份資料。
+
+## 放上 Cloudflare 同步紀錄
+
+worker.js 負責同步，章存在 D1 資料庫。部署後在 Worker 的 Settings › Variables and Secrets 新增 Secret，名稱 PASSCODE，內容是至少 12 個字的通關密語，請勿寫進這個公開的 repo。每台裝置第一次開啟時輸入一次。離線也能蓋章，連上後自動補傳。
