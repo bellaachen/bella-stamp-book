@@ -48,15 +48,29 @@ header p{font-size:clamp(12px,2vw,15px);letter-spacing:.02em;line-height:1.7;tex
 #calendar button{touch-action:manipulation}#calendar .marks{pointer-events:none}
 #status{display:block;line-height:1.8}#status a{color:#376853}
 @media(max-width:420px){dialog{padding:12px}.entry{gap:7px}.entry .seal{width:42px}#album{font-size:12px}#album .cat{width:33px}#count{font-size:14px}#book{margin-top:18px}#calendar{column-gap:2px}}
+
+.switch #today,.switch button{font-size:16px;min-width:90px;min-height:44px;padding:8px 17px;color:#675043}
+.switch button[aria-pressed=true],.switch #today[aria-pressed=true]{background:#527965;color:white}
+.dailyhead{margin:22px 0 14px}.dailyhead button,#current{font-size:14px;color:#517560;text-decoration:underline;text-underline-offset:4px}
+#cards button{position:relative;touch-action:manipulation}#cards button[aria-pressed=false] svg{opacity:.62}
+#cards button[aria-pressed=true] b{background:white;color:var(--ink)}
+#cards span{letter-spacing:0;margin:6px 0 12px;font-size:13px}
+#message{text-align:center;margin:24px auto 20px;padding:14px 6px;color:#52715d;background:#eff2e6;border-radius:16px;font-size:15px;line-height:1.7}
+#guide{text-align:left;line-height:1.75}#guide p{font-size:15px;color:#534238}#guide h3{font-size:16px;margin:14px 0 4px;color:#41735f}
+footer{border-top:1px dashed #dacbb7;padding-top:10px;margin-top:20px}
+#overview #totals{margin:12px 0;font-weight:600}
+@media(max-width:640px){#cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#cards .seal{width:62px}#cards button{padding:11px 0}#cards span{font-size:12px;margin:4px 0 8px}#cards b{padding:6px 15px}.dailyhead{margin:12px 0 9px}#message{font-size:14px;margin:16px 0;padding:10px 4px}.switch{margin-top:12px}.switch button,.switch #today{min-width:76px}#heading{font-size:16px}#rules{font-size:13px;padding:6px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <main><header><i></i><div><small>✦　BELLA’S STAMP BOOK</small><h1>貝拉的集章手冊</h1><p>每天前進一點點，<wbr>今天都比昨天的自己更好</p></div><div id=art style="display:contents"></div></header>
-<nav><h2 id=heading></h2><div><button id=today>今天</button><input type=date id=date aria-label="選日期補蓋"></div></nav>
-<section id=cards></section>
-<article><div class=row><strong id=count></strong><button id=album></button></div><div id=months><div id=monthbar class=row><button id=before aria-label=上個月>‹</button><strong id=monthname></strong><button id=after aria-label=下個月>›</button></div><div id=totals></div><div id=calendar></div><div id=note></div></div></article><article id=book><div class=row><strong>我的集章冊</strong><button id=total onclick="$('album').click()"></button></div><div id=meter></div><div class=grid id=slots></div><div class=row><div><button id=prev aria-label=上一頁>◀</button><span id=page></span><button id=next aria-label=下一頁>▶</button></div><span id=hint></span></div></article>
+<div class="switch" role="group" aria-label="翻閱手冊"><button id=today onclick="view(0)">今天</button><button id=monthly onclick="view(1)">整月</button><button id=collection onclick="view(2)">收藏</button></div>
+<div id=daily><div class="row dailyhead"><h2 id=heading></h2><button id=rules>怎麼集章？</button></div>
+<section id=cards></section><div id=message role=status></div></div>
+<article id=overview hidden><div class=row><strong id=count></strong><button id=current onclick="pick(now())">回到本月</button></div><div id=months><div id=monthbar class=row><button id=before aria-label=上個月>‹</button><strong id=monthname></strong><button id=after aria-label=下個月>›</button></div><div id=totals></div><div id=calendar></div><div id=note></div></div></article><article id=book hidden><div class=row><strong id=total></strong><button id=album></button></div><div id=meter></div><div class=grid id=slots></div><div class=row><div><button id=prev aria-label=上一頁>◀</button><span id=page></span><button id=next aria-label=下一頁>▶</button></div><span id=hint></span></div></article>
 <footer><span id=status>單機版 · 紀錄保存在此瀏覽器。<a href="https://bella-stamp-book-27.dream07cat.chatgpt.site">開啟私人同步版 ↗</a></span><div><button id=backup>匯出備份</button><button id=restore>匯入備份</button><input hidden type=file id=file accept=".json"></div></footer></main>
 <dialog id=modal><div id=content></div><form method=dialog><button>關閉</button></form></dialog><div role=status id=toast></div>
 <script>
-const $=id=>document.getElementById(id), names=['運動','閱讀','畫畫','英文'], tips=['伸個懶腰','讀一頁書','畫個塗鴉','說一句英文'],inks=['#ad4d36','#367360','#99598c','#416b9b'],bg=['#ffe2d8','#d5efdf','#f7dfef','#dceaff']
+const $=id=>document.getElementById(id), names=['運動','閱讀','畫畫','英文'], tips=['伸展或走路 5 分鐘','讀完 1 頁','畫 1 幅小塗鴉','開口說 1 句英文'],inks=['#ad4d36','#367360','#99598c','#416b9b'],bg=['#ffe2d8','#d5efdf','#f7dfef','#dceaff']
 const icons=[
 '<g transform="rotate(-32 50 50)"><rect x="25" y="46" width="50" height="9" rx="4" fill="#ffedc1"/><path d="M18 40h12v21H18zM70 40h12v21H70Z" fill="#eb9f81"/><rect x="26" y="32" width="12" height="37" rx="5" fill="#f6b59a"/><rect x="62" y="32" width="12" height="37" rx="5" fill="#f6b59a"/></g><path d="M32 23v10m-5-5h10M71 64v9m-5-5h10"/>',
 '<path fill="#7ba999" d="M21 35Q37 30 50 40Q63 30 79 35V72Q63 68 50 76Q37 68 21 72Z"/><path fill="#fff9e5" d="M25 29Q39 26 50 35Q61 26 75 29V65Q61 62 50 71Q39 62 25 65ZM50 35V70"/><path fill="#ecab79" d="M60 30v20l4-4 4 2V29Z"/><path d="M31 41l12 3m-12 5 12 3m-12 5 10 2"/>',
@@ -72,6 +86,20 @@ try{data=JSON.parse(localStorage.getItem(key)||'[]')}catch{warn()}
 function save(){try{localStorage.setItem(key,JSON.stringify(data))}catch{warn()}}
 function say(t){clearTimeout(timer);$('toast').textContent=t;timer=setTimeout(()=>$('toast').textContent='',2100)}
 function show(html){$('content').innerHTML=html;$('modal').showModal()}
+let mode=0
+function view(index,keep=false){
+ mode=index
+ if(!keep){day=now();p=undefined}
+ draw()
+}
+$('rules').onclick=()=>show(`<h2>一個習慣，一天一枚</h2><div id=guide>
+<h3>做到其中一個小例子，就能蓋章</h3>
+<p>運動　散步、伸展或重訓，當天加起來滿 5 分鐘。<br>閱讀　讀完 1 頁書，或一篇短文，電子書也算。<br>畫畫　畫 1 幅小塗鴉，或替舊畫加一處細節。臨摹、練習上色都算。<br>英文　出聲說 1 句完整英文。跟讀、回答問題、練簡報都算。</p>
+<h3>同一件事也可以拿兩枚</h3>
+<p>例如讀完一頁英文書，還唸了一句，就能蓋閱讀和英文。一天最多 4 枚，同一類多做幾次仍是 1 枚。</p>
+<h3>照自己的步調收集</h3>
+<p>按台北時間換日。忘記時到「整月」點日期補蓋，按「完成」可確認撤銷。休息不扣章，也不計連續天數。</p>
+<p>每 8 枚換一張阿光貼紙，跨月繼續累積。9 款輪流出現。更正紀錄後，貼紙數會跟著總章數更新。</p></div>`)
 function shiftMonth(step){
 let [y,m]=day.split('-').map(Number)
 let d=new Date(Date.UTC(y,m-1+step,1)).toISOString().slice(0,10)
@@ -84,7 +112,7 @@ const prefix=day.slice(0,7),[y,m]=prefix.split('-').map(Number),items=data.filte
 $('monthname').textContent=y+' 年 '+m+' 月'
 $('after').disabled=prefix>=now().slice(0,7)
 $('before').disabled=prefix==='0001-01'
-$('count').textContent=m+' 月共 '+items.length+' 枚章'
+$('count').textContent=new Set(items.map(a=>a.slice(0,10))).size+' 天 · '+items.length+' 枚章'
 $('totals').innerHTML=names.map((n,i)=>'<span style="color:'+inks[i]+'">'+n+' · '+items.filter(a=>+a[10]===i).length+'</span>').join('')
 let cells=Array.from('日一二三四五六',v=>'<span>'+v+'</span>').join('')+'<div></div>'.repeat(new Date(prefix+'-01T00:00:00Z').getUTCDay())
 for(let i=1;i<=new Date(Date.UTC(y,m,0)).getUTCDate();i++){
@@ -92,13 +120,17 @@ let d=prefix+'-'+String(i).padStart(2,'0'),hits=[0,1,2,3].filter(k=>set.has(d+k)
 cells+='<button onclick="details(this.value)" value="'+d+'" aria-label="'+d+' '+hits.map(k=>names[k]).join(' ')+'" aria-pressed="'+(day===d)+'" '+(d>now()?'disabled':'')+(d===now()?' aria-current="date"':'')+'>'+i+'<div class="marks '+(fresh&&fresh.startsWith(d)?'pop':'')+'">'+hits.map(seal).join('')+'</div></button>'
 }
 $('calendar').innerHTML=cells
-$('note').textContent='點日期看明細 · 跨月累積，再集 '+(8-data.length%8)+' 枚就有新貼紙'
+$('note').textContent='點日期看明細或補蓋，休息日可以留白。'
 }
 function draw(fresh){
 let l=data.length,k=Math.floor(l/8),max=Math.max(0,Math.ceil(l/8)-1)
 p=Math.min(max,p??max)
-$('date').max=now();$('date').value=day;$('heading').textContent=day===now()?'今天想蓋哪一枚？':Number(day.slice(5,7))+' 月 '+Number(day.slice(8))+' 日補蓋'
-$('cards').innerHTML=names.map((x,i)=>{let done=data.includes(day+i);return `<button aria-pressed="${done}" style="--ink:${inks[i]};--bg:${bg[i]}" onclick="stamp(${i})">${seal(i)}${x}<span>${tips[i]}</span><b>${done?'✓ 完成':'＋ 蓋章'}</b></button>`}).join('')
+$('daily').hidden=mode!==0;$('overview').hidden=mode!==1;$('book').hidden=mode!==2
+;['today','monthly','collection'].forEach((id,i)=>$(id).setAttribute('aria-pressed',i===mode))
+const t=now(),n=data.filter(a=>a.startsWith(t)).length
+$('heading').textContent=Number(t.slice(5,7))+' 月 '+Number(t.slice(8))+' 日　星期'+'日一二三四五六'[new Date(t+'T00:00:00Z').getUTCDay()]
+$('message').textContent=['今天想做哪一件小事？','今天收集了 1 枚章，這一枚就很棒。','今天收集了 2 枚章，兩件小事都記下來了。','今天收集了 3 枚章，阿光幫妳收好囉。','今天的 4 枚章都到齊了！'][n]
+$('cards').innerHTML=names.map((x,i)=>{let done=data.includes(t+i);return `<button aria-pressed="${done}" style="--ink:${inks[i]};--bg:${bg[i]}" onclick="dayStamp(${i})">${seal(i)}${x}<span>${tips[i]}</span><b>${done?'✓ 完成':'＋ 蓋章'}</b></button>`}).join('')
 $('count').textContent='累積 '+l+' 枚章';$('album').innerHTML=cat(k||1)+'貼紙簿 · '+k+' 張  ›'
 calendar(fresh);$('total').textContent='累積 '+l+' 枚章'
 $('meter').innerHTML='<div style="width:'+Math.min(100,(l-p*8)*12.5)+'%"></div>'
@@ -113,16 +145,16 @@ function renderDetails(){
  return '<div class="entry" style="--ink:'+inks[i]+';--bg:'+bg[i]+'">'+seal(i)+'<div><strong>'+x+'</strong><br><small>'+(done?'第 '+(Math.floor(idx/8)+1)+' 頁 · 第 '+(idx%8+1)+' 枚':tips[i])+'</small></div><button aria-pressed="'+done+'" onclick="editDay('+i+')">'+(done?'✓ 完成':'＋ 蓋章')+'</button></div>'
  }).join('')+(completed.length?'<button onclick="locate()">在集章冊中查看 ↗</button>':''))
 }
+function dayStamp(i){day=now();stamp(i)}
 function editDay(i){let d=day;$('modal').close();stamp(i);if(!$('modal').open&&d===day)renderDetails()}
-function locate(){p=Math.floor(data.findIndex(a=>a.slice(0,10)===day)/8);$('modal').close();draw();$('book').scrollIntoView({block:'center'})}
+function locate(){p=Math.floor(data.findIndex(a=>a.slice(0,10)===day)/8);$('modal').close();view(2,true);$('book').scrollIntoView({block:'center'})}
 function pick(d){if(d&&d<=now())day=d;draw()}
-function stamp(i){if(last!==now()){last=now();pick(last);return say('跨日囉，請再選一次')}let a=day+i,j=data.indexOf(a);if(j>=0){data.splice(j,1);say('已撤銷'+names[i]+'章')}else{data.push(a);p=undefined;if(data.length%8===0)reward(data.length/8);else say('收下了！'+names[i]+'章 ＋1')}save();draw(a)}
+function stamp(i){if(last!==now()){last=now();pick(last);return say('跨日囉，請再選一次')}let a=day+i,j=data.indexOf(a);if(j>=0){if(!confirm('要撤銷 '+day+' 的「'+names[i]+'」章嗎？'+(data.length%8===0?'收藏會暫時少一張貼紙。':'')))return;data.splice(j,1);say('已撤銷'+names[i]+'章')}else{data.push(a);p=undefined;if(data.length%8===0)reward(data.length/8);else say('收下了！'+names[i]+'章 ＋1')}save();draw(a)}
 function reward(n){show('<h2>第 '+n+' 張 · '+['閱讀','新芽','櫻花','草莓','月亮','皇冠','幸運草','小畫家','蝴蝶'][n%9]+'阿光</h2>'+cat(n)+'<p>這一頁，收藏了妳為自己做的八件小事。</p>')}
 $('album').onclick=()=>{let k=Math.floor(data.length/8);show('<h2>阿光的貼紙簿</h2>'+(k?Array.from({length:k},(_,i)=>'<button style="width:43%" onclick="reward('+(i+1)+')">'+cat(i+1)+'# '+(i+1)+'</button>').join(''):cat(1)+'<p>先偷看第一張「新芽阿光」！<br>集滿 8 枚就能收藏，不用連續打卡。</p>')+names.map((x,i)=>x+' '+data.filter(a=>+a[10]===i).length).join(' · '))}
-$('today').onclick=()=>pick(now());$('date').onchange=e=>pick(e.target.value)
 $('prev').onclick=()=>{p--;draw()};$('next').onclick=()=>{p++;draw()}
 $('backup').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='Sunlight-'+now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
 $('restore').onclick=()=>$('file').click()
 $('file').onchange=async e=>{try{let arr=JSON.parse(await e.target.files[0].text());if(!Array.isArray(arr)||!arr.every(a=>typeof a==='string'&&/^\d{4}-\d\d-\d\d[0-3]$/.test(a)&&a.slice(0,10)<=now()&&new Date(a.slice(0,10)).toISOString().startsWith(a.slice(0,10))))throw Error();data=[...new Set([...data,...arr])];p=undefined;save();draw();say('已合併紀錄')}catch{say('請選擇集章冊的備份檔')}e.target.value=''}
-setInterval(()=>{if(last!==now()&&!$('modal').open){last=now();pick(last)}},30000);draw()
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&last!==now()&&!$('modal').open){last=now();view(0)}});setInterval(()=>{if(last!==now()&&!$('modal').open){last=now();view(0)}},30000);draw()
 </script></html>
