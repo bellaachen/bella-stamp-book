@@ -1,3 +1,5 @@
+import { DurableObject } from 'cloudflare:workers'
+
 // 貝拉的集章手冊：網頁本體是靜態檔，這裡只負責 /api/sync 的紀錄同步
 const ID = /^\d{4}-\d\d-\d\d[0-3]$/
 const json = (body, status = 200) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } })
@@ -8,6 +10,21 @@ async function allowed(request, secret) {
   try { sent = decodeURIComponent((request.headers.get('Authorization') || '').replace(/^Bearer /, '')) } catch {}
   const [a, b] = await Promise.all([digest(sent), digest(secret)])
   return crypto.subtle.timingSafeEqual(a, b)
+}
+
+// 所有裝置共用同一本。Durable Object 內建 SQLite，讀寫會依序進行，不會互相蓋掉
+export class StampBook extends DurableObject {
+  constructor(ctx, env) {
+    super(ctx, env)
+    ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS stamps (n INTEGER PRIMARY KEY AUTOINCREMENT, id TEXT NOT NULL UNIQUE)')
+  }
+  sync(ops) {
+    const sql = this.ctx.storage.sql
+    this.ctx.storage.transactionSync(() => {
+      for (const [id, on] of ops) on ? sql.exec('INSERT OR IGNORE INTO stamps (id) VALUES (?)', id) : sql.exec('DELETE FROM stamps WHERE id = ?', id)
+    })
+    return sql.exec('SELECT id FROM stamps ORDER BY n').toArray().map(r => r.id)
+  }
 }
 
 export default {
@@ -21,14 +38,6 @@ export default {
     try { ops = Object.entries((await request.json()).ops) } catch { return json({ error: 'format' }, 400) }
     if (ops.length > 5000 || !ops.every(([id, on]) => ID.test(id) && (on === 0 || on === 1))) return json({ error: 'format' }, 400)
 
-    await env.DB.prepare('CREATE TABLE IF NOT EXISTS stamps (n INTEGER PRIMARY KEY AUTOINCREMENT, id TEXT NOT NULL UNIQUE)').run()
-    // 每批合成一句，補傳大量舊紀錄時也不會超過查詢次數上限
-    const list = on => JSON.stringify(ops.filter(o => o[1] === on).map(o => o[0]))
-    const [, , all] = await env.DB.batch([
-      env.DB.prepare('INSERT OR IGNORE INTO stamps (id) SELECT value FROM json_each(?)').bind(list(1)),
-      env.DB.prepare('DELETE FROM stamps WHERE id IN (SELECT value FROM json_each(?))').bind(list(0)),
-      env.DB.prepare('SELECT id FROM stamps ORDER BY n'),
-    ])
-    return json({ data: all.results.map(r => r.id) })
+    return json({ data: await env.BOOK.getByName('bella').sync(ops) })
   },
 }

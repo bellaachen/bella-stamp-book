@@ -12,4 +12,4 @@
 
 ## 放上 Cloudflare 同步紀錄
 
-worker.js 負責同步，章存在 D1 資料庫。部署後在 Worker 的 Settings › Variables and Secrets 新增 Secret，名稱 PASSCODE，內容是至少 12 個字的通關密語，請勿寫進這個公開的 repo。每台裝置第一次開啟時輸入一次。離線也能蓋章，連上後自動補傳。
+worker.js 負責同步，章存在 Worker 的 Durable Object。從 Cloudflare 匯入這個 repo 就會部署，之後推上 main 會自動更新。部署後在 Worker 的 Settings › Variables and Secrets 新增 Secret，名稱 PASSCODE，內容是至少 12 個字的通關密語，請勿寫進這個公開的 repo。每台裝置第一次開啟時輸入一次。離線也能蓋章，連上後自動補傳。
