@@ -98,7 +98,7 @@ $('rules').onclick=()=>show(`<h2>一個習慣，一天一枚</h2><div id=guide>
 <h3>同一件事也可以拿兩枚</h3>
 <p>例如讀完一頁英文書，還唸了一句，就能蓋閱讀和英文。一天最多 4 枚，同一類多做幾次仍是 1 枚。</p>
 <h3>照自己的步調收集</h3>
-<p>按台北時間換日。忘記時到「整月」點日期補蓋，按「完成」可確認撤銷。休息不扣章，也不計連續天數。</p>
+<p>按台北時間換日。忘記時到「整月」點日期補蓋。休息不扣章，也不計連續天數。</p>
 <p>每 8 枚換一張阿光貼紙，跨月繼續累積。9 款輪流出現。更正紀錄後，貼紙數會跟著總章數更新。</p></div>`)
 function shiftMonth(step){
 let [y,m]=day.split('-').map(Number)
@@ -149,7 +149,7 @@ function dayStamp(i){day=now();stamp(i)}
 function editDay(i){let d=day;$('modal').close();stamp(i);if(!$('modal').open&&d===day)renderDetails()}
 function locate(){p=Math.floor(data.findIndex(a=>a.slice(0,10)===day)/8);$('modal').close();view(2,true);$('book').scrollIntoView({block:'center'})}
 function pick(d){if(d&&d<=now())day=d;draw()}
-function stamp(i){if(last!==now()){last=now();pick(last);return say('跨日囉，請再選一次')}let a=day+i,j=data.indexOf(a);if(j>=0){if(!confirm('要撤銷 '+day+' 的「'+names[i]+'」章嗎？'+(data.length%8===0?'收藏會暫時少一張貼紙。':'')))return;data.splice(j,1);say('已撤銷'+names[i]+'章')}else{data.push(a);p=undefined;if(data.length%8===0)reward(data.length/8);else say('收下了！'+names[i]+'章 ＋1')}save();draw(a)}
+function stamp(i){if(last!==now()){last=now();pick(last);return say('跨日囉，請再選一次')}let a=day+i,j=data.indexOf(a);if(j>=0){data.splice(j,1);clearTimeout(timer);$('toast').textContent=''}else{data.push(a);p=undefined;if(data.length%8===0)reward(data.length/8);else say('收下了！'+names[i]+'章 ＋1')}save();draw(a)}
 function reward(n){show('<h2>第 '+n+' 張 · '+['閱讀','新芽','櫻花','草莓','月亮','皇冠','幸運草','小畫家','蝴蝶'][n%9]+'阿光</h2>'+cat(n)+'<p>這一頁，收藏了妳為自己做的八件小事。</p>')}
 $('album').onclick=()=>{let k=Math.floor(data.length/8);show('<h2>阿光的貼紙簿</h2>'+(k?Array.from({length:k},(_,i)=>'<button style="width:43%" onclick="reward('+(i+1)+')">'+cat(i+1)+'# '+(i+1)+'</button>').join(''):cat(1)+'<p>先偷看第一張「新芽阿光」！<br>集滿 8 枚就能收藏，不用連續打卡。</p>')+names.map((x,i)=>x+' '+data.filter(a=>+a[10]===i).length).join(' · '))}
 $('prev').onclick=()=>{p--;draw()};$('next').onclick=()=>{p++;draw()}
