@@ -131,16 +131,39 @@ dialog p{color:#6b5443;font-size:15px;line-height:1.7}
 dialog .go{background:#527965;color:#fff;padding:10px 22px;min-height:44px}
 .reveal .st{animation:slap .55s backwards}
 .reveal.many{display:flex;flex-wrap:wrap;justify-content:center;gap:0 14px}.reveal.many>div{width:42%}.reveal p{margin:4px 0 10px}
+/* ---- 連續天數 ---- */
+#streak{max-width:452px;margin:0 auto 16px;padding:11px 16px 10px;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:4px 18px;background:#fbf1de;border-radius:16px}
+#streak>strong{font:600 16px Georgia,"Songti TC","Noto Serif TC",serif;color:#8a5526;white-space:nowrap}#streak>strong span{font-size:29px;margin:0 5px;line-height:1}
+#week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;justify-items:center;text-align:center}
+#week i{display:grid;place-items:center;width:100%;max-width:27px;aspect-ratio:1;border-radius:50%;border:1.5px dashed #dcc59d;font:normal 12px/1 system-ui;color:#87633a}
+#week .on{background:#d98f4e;border:0;color:#fff}#week .on svg{width:64%}
+#week .rest{background:#e1ebd9;border:0;color:#4b6f57}
+#week .today{outline:2px solid #b5743a;outline-offset:1.5px}
+#streak p{grid-column:1/-1;margin:3px 0 0;font-size:13px;letter-spacing:0;color:#7d6144;line-height:1.5}
+/* ---- 學習章 ---- */
+#learn{max-width:452px;margin:0 auto 18px}
+#learn>.row{align-items:baseline}#learn h2{font-size:18px;margin:6px 0}#learn>.row span{font-size:13px;color:#7d6144}
+.subject{border-radius:16px;padding:11px 14px 8px;margin:8px 0;background:color-mix(in srgb,var(--bg) 40%,white)}
+.subject>div:first-child{display:flex;justify-content:space-between;align-items:baseline;gap:8px;color:var(--ink);font-size:13px}.subject strong{font-size:16px}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.tiers button{display:flex;flex-direction:column;align-items:center;padding:7px 0 6px;border-radius:14px;font-size:13px;line-height:1.35;color:#5d4a3d;background:none;touch-action:manipulation}
+.tiers button[aria-pressed=true]{background:#fffdf7;box-shadow:0 1px 4px #5a3c2030}.tiers b{padding:0;background:none;color:var(--ink);font-size:14px;font-weight:700}
+.tiers .medal{width:58px;margin-bottom:3px}.tiers button:active{scale:.96}
+.tiers button[aria-pressed=false] .medal{opacity:.36;filter:saturate(.55)}
+.tiers .hit2 .medal{animation:drop .4s backwards}
+dialog .subject{text-align:left;padding:9px 10px 6px}dialog .tiers .medal{width:42px}dialog .tiers button{background:none;padding:5px 0}dialog .tiers button[aria-pressed=true]{background:#fff}
+#calendar .tags{display:flex;gap:2px;justify-content:center;pointer-events:none}#calendar .tag{width:15px;height:15px}
+#medals{display:flex;justify-content:center;gap:16px;font-size:14px;margin:0 0 10px;color:#6b5443}#medals span{display:inline-flex;align-items:center;gap:4px}#medals .medal{width:22px}
 button:focus-visible{outline:3px solid #527965;outline-offset:2px}
 @media(max-width:700px){.leaf{flex-basis:100%;scroll-snap-align:start!important}.leaf:nth-child(n){box-shadow:none}#points{padding:12px 10px}#spots{gap:3px}#book{margin-top:16px}}
 @media(prefers-reduced-motion:reduce){.stamper{display:none}.foil:after{display:none}*{animation:none!important}}
 </style>
-<svg width=0 height=0 style="position:absolute" aria-hidden=true><filter id=inky x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type=fractalNoise baseFrequency=".045" numOctaves=2 seed=4 result=w /><feDisplacementMap in=SourceGraphic in2=w scale=2.6 result=e /><feTurbulence type=fractalNoise baseFrequency=".55" numOctaves=2 seed=9 /><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -9 6.8" result=n /><feComposite in=e in2=n operator=in /></filter></svg>
+<svg width=0 height=0 style="position:absolute" aria-hidden=true><filter id=inky x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type=fractalNoise baseFrequency=".045" numOctaves=2 seed=4 result=w /><feDisplacementMap in=SourceGraphic in2=w scale=2.6 result=e /><feTurbulence type=fractalNoise baseFrequency=".55" numOctaves=2 seed=9 /><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -9 6.8" result=n /><feComposite in=e in2=n operator=in /></filter><defs><linearGradient id=metal1 x1=0 y1=0 x2=1 y2=1><stop stop-color="#e3ae84"/><stop offset=.5 stop-color="#bd7c4e"/><stop offset=1 stop-color="#99592f"/></linearGradient><linearGradient id=metal2 x1=0 y1=0 x2=1 y2=1><stop stop-color="#e9eef2"/><stop offset=.5 stop-color="#aab6c1"/><stop offset=1 stop-color="#7f8d9a"/></linearGradient><linearGradient id=metal3 x1=0 y1=0 x2=1 y2=1><stop stop-color="#fbe6a0"/><stop offset=.5 stop-color="#e3b244"/><stop offset=1 stop-color="#b98320"/></linearGradient></defs></svg>
 <main><header><i></i><div><small>✦　BELLA’S STAMP BOOK</small><h1>貝拉的集章手冊</h1><p>每天前進一點點，<wbr>今天都比昨天的自己更好</p></div><div id=art style="display:contents"></div></header>
 <div class="switch" role="group" aria-label="翻閱手冊"><button id=today onclick="view(0)">今天</button><button id=monthly onclick="view(1)">整月</button><button id=collection onclick="view(2)">收藏</button></div>
 <div id=daily><div class="row dailyhead"><h2 id=heading></h2><button id=rules>怎麼集章？</button></div>
-<section id=cards></section><div id=points><div id=message role=status></div><div id=spots aria-hidden=true></div><div id=left></div></div></div>
-<article id=overview hidden><div class=row><strong id=count></strong><button id=current onclick="pick(now())">回到本月</button></div><div id=months><div id=monthbar class=row><button id=before aria-label=上個月>‹</button><strong id=monthname></strong><button id=after aria-label=下個月>›</button></div><div id=totals></div><div id=calendar></div><div id=note></div></div></article><div id=book hidden><div id=sheets tabindex=0 aria-label="阿光的貼紙簿"></div><div id=flip><button id=prev aria-label=上一頁>‹</button><span id=pageno></span><button id=next aria-label=下一頁>›</button></div></div>
+<div id=streak></div><section id=cards></section><div id=points><div id=message role=status></div><div id=spots aria-hidden=true></div><div id=left></div></div><div id=learn></div></div>
+<article id=overview hidden><div class=row><strong id=count></strong><button id=current onclick="pick(now())">回到本月</button></div><div id=months><div id=monthbar class=row><button id=before aria-label=上個月>‹</button><strong id=monthname></strong><button id=after aria-label=下個月>›</button></div><div id=totals></div><div id=medals></div><div id=calendar></div><div id=note></div></div></article><div id=book hidden><div id=sheets tabindex=0 aria-label="阿光的貼紙簿"></div><div id=flip><button id=prev aria-label=上一頁>‹</button><span id=pageno></span><button id=next aria-label=下一頁>›</button></div></div>
 <footer><span id=status>單機版 · 紀錄保存在此瀏覽器。<a href="https://bella-stamp-book-27.dream07cat.chatgpt.site">開啟私人同步版 ↗</a></span><div><button id=backup>匯出備份</button><button id=restore>匯入備份</button><input hidden type=file id=file accept=".json"></div></footer></main>
 <dialog id=modal><div id=content></div><form method=dialog><button>關閉</button></form></dialog><div role=status id=toast></div>
 <script>
@@ -207,7 +230,60 @@ const now=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei'}).format(n
 let data=[],day=now(),p,timer,last=day
 function warn(){$('status').textContent='無法儲存，離開前請匯出備份！'}
 try{data=JSON.parse(localStorage.getItem(key)||'[]')}catch{warn()}
-function save(){try{localStorage.setItem(key,JSON.stringify(data))}catch{warn()}}
+let learn=[]
+try{learn=JSON.parse(localStorage.getItem('sunlight.learn')||'[]')}catch{warn()}
+function save(){try{localStorage.setItem(key,JSON.stringify(data));localStorage.setItem('sunlight.learn',JSON.stringify(learn))}catch{warn()}}
+// ---- 學習章：一天一科一枚，紀錄是「日期＋科目＋等級」，例如 2027-01-06E2 ----
+const TIER=['','銅章','銀章','金章'],SUB={
+E:{name:'英文課',mark:'A',min:[0,15,45,90],ink:'#416b9b',bg:'#dceaff'},
+J:{name:'日文課',mark:'あ',min:[0,10,15,25],ink:'#a34a63',bg:'#fbdfe5'}}
+const PAW='<g fill="#fffaf0"><ellipse cx=50 cy=61 rx=15 ry=12 /><ellipse cx=30 cy=47 rx=6 ry=8 transform="rotate(-25 30 47)"/><ellipse cx=43 cy=37 rx=6 ry=8.5 /><ellipse cx=57 cy=37 rx=6 ry=8.5 /><ellipse cx=70 cy=47 rx=6 ry=8 transform="rotate(25 70 47)"/></g>'
+const medal=l=>`<svg class=medal viewBox="0 0 100 100" aria-hidden=true><circle cx=50 cy=50 r=42 fill="url(#metal${l})" stroke="url(#metal${l})" stroke-width=9 stroke-linecap=round stroke-dasharray=".4 10.6"/><circle cx=50 cy=50 r=36 fill=none stroke="#fffaf0" stroke-width=1.8 opacity=.85 />${PAW}</svg>`
+const tag=(k,l)=>`<svg class=tag viewBox="0 0 30 30" aria-hidden=true><circle cx=15 cy=15 r=14.5 fill="${['','#a5673b','#7d8b98','#b98320'][l]}"/><text x=15 y=21.5 text-anchor=middle font-size=18 font-weight=700 font-family=system-ui fill="#fff">${SUB[k].mark}</text></svg>`
+// 兩台裝置同一天按了不同等級時，以較高的為準
+const level=(d,k)=>Math.max(0,...learn.filter(a=>a.startsWith(d+k)).map(a=>+a[11]))
+const addDays=(d,n)=>new Date(Date.parse(d+'T00:00:00Z')+n*864e5).toISOString().slice(0,10)
+// 連續天數：休息 1 天不會斷，但 7 天內只有一次；休息日不算進天數。今天還沒做不算中斷
+function streak(days){
+ const on=new Set(days),rests=new Set(),t=now();let run=0,best=0,rest=-9,n=0
+ if(on.size)for(let d=[...on].sort()[0];d<=t;d=addDays(d,1),n++){
+  if(on.has(d))best=Math.max(best,++run)
+  else if(d<t&&run){if(n-rest>=7){rest=n;rests.add(d)}else{run=0;rest=-9}}
+ }
+ return{run,best,total:on.size,on,rests}
+}
+const allDays=()=>[...data,...learn].map(a=>a.slice(0,10))
+function drawStreak(){
+ const t=now(),s=streak(allDays()),yesterday=addDays(t,-1)
+ const note=!s.total?'蓋下第一枚章，就從今天開始數。'
+ :!s.run?'今天蓋一枚，就是新的第 1 天。之前累積的都還在。'
+ :s.on.has(t)?'':s.rests.has(yesterday)?'昨天休息了，今天蓋一枚就會接上。':'今天還沒蓋章，不急。'
+ $('streak').innerHTML='<strong>連續<span>'+s.run+'</span>天</strong><div id=week>'+[6,5,4,3,2,1,0].map(k=>{
+ const d=addDays(t,-k),on=s.on.has(d),rest=s.rests.has(d),w='日一二三四五六'[new Date(d+'T00:00:00Z').getUTCDay()]
+ return '<i role=img class="'+(on?'on':rest?'rest':'')+(k?'':' today')+'" aria-label="星期'+w+(on?'，有蓋章':rest?'，休息':'')+'">'+(on?'<svg viewBox="18 24 64 54">'+PAW+'</svg>':rest?'休':w)+'</i>'}).join('')+'</div>'
+ +'<p>最長 '+s.best+' 天 · 累積 '+s.total+' 天'+(note?'<br>'+note:'')+'</p>'
+}
+const tiers=(k,d,fresh)=>'<div class=tiers>'+[1,2,3].map(l=>{const on=level(d,k)===l
+ return `<button class="${on&&fresh===d+k+l?'hit2':''}" aria-pressed="${on}" aria-label="${SUB[k].name}${TIER[l]}，${SUB[k].min[l]} 分鐘${on?'，再按一次取消':''}" onclick="setLearn('${d}','${k}',${l})">${medal(l)}<b>${TIER[l]}</b>${SUB[k].min[l]} 分鐘</button>`}).join('')+'</div>'
+const subject=(k,d,right,fresh)=>`<div class=subject style="--ink:${SUB[k].ink};--bg:${SUB[k].bg}"><div><strong>${SUB[k].name}</strong><span>${right}</span></div>${tiers(k,d,fresh)}</div>`
+function drawLearn(fresh){
+ const t=now(),monday=addDays(t,-((new Date(t+'T00:00:00Z').getUTCDay()+6)%7))
+ let minutes=0
+ for(let d=monday;d<=t;d=addDays(d,1))for(const k in SUB)minutes+=SUB[k].min[level(d,k)]
+ $('learn').innerHTML='<div class=row><h2>學習章</h2><span>本週累積 '+minutes+' 分鐘</span></div>'+Object.keys(SUB).map(k=>{
+ const s=streak(learn.filter(a=>a[10]===k).map(a=>a.slice(0,10)))
+ return subject(k,t,s.run?'連續 '+s.run+' 天':'銅章就算完成',fresh)}).join('')
+}
+function setLearn(d,k,l){
+ const open=$('modal').open
+ if(last!==now()){last=now();if(open)$('modal').close();pick(last);return say('跨日囉，請再選一次')}
+ const a=d+k+l,off=level(d,k)===l
+ learn.filter(x=>x.startsWith(d+k)).forEach(x=>{if(off||x!==a)queueOp(x,0)})
+ learn=learn.filter(x=>!x.startsWith(d+k))
+ if(!off){learn.push(a);queueOp(a,1);if(navigator.vibrate)navigator.vibrate(18)}
+ save();draw(a)
+ if(open){$('modal').close();renderDetails()}
+}
 function say(t){clearTimeout(timer);$('toast').textContent=t;timer=setTimeout(()=>$('toast').textContent='',2100)}
 function show(html){$('content').innerHTML=html;$('modal').showModal()}
 let mode=0
@@ -222,7 +298,12 @@ $('rules').onclick=()=>show(`<h2>一個習慣，一天一枚</h2><div id=guide>
 <h3>同一件事也可以拿兩枚</h3>
 <p>例如讀完一頁英文書，還唸了一句，就能蓋閱讀和英文。一天最多 4 枚，同一類多做幾次仍是 1 枚。</p>
 <h3>照自己的步調收集</h3>
-<p>蓋錯了，再按一次就能取消，貼紙數會跟著更新。按台北時間換日。忘記時到「整月」點日期補蓋。休息不扣章，也不計連續天數。</p>
+<p>蓋錯了，再按一次就能取消，貼紙數會跟著更新。按台北時間換日。忘記時到「整月」點日期補蓋。休息不扣章。</p>
+<h3>學習章</h3>
+<p>英文課 15 分鐘是銅章、45 分鐘銀章、90 分鐘金章；日文課是 10、15、25 分鐘。看當天的精神選，銅章就算完成。一科一天一枚，做更多就改按更高的。學習章不算進貼紙的 8 枚。</p>
+<h3>連續天數</h3>
+<p>有蓋章或學習章的日子就算一天。休息一天不會中斷，7 天內可以用一次。真的斷了，最長紀錄和累積天數都會留著。</p>
+<h3>貼紙</h3>
 <p>每 8 枚換一張阿光貼紙，跨月繼續累積。28 款一般貼紙集滿一輪後，可以重複收藏。另有 9 款隱藏貼紙，在貼紙簿最後兩頁點問號看線索，不會用掉印章。</p></div>`)
 function shiftMonth(step){
 let [y,m]=day.split('-').map(Number)
@@ -236,15 +317,18 @@ const prefix=day.slice(0,7),[y,m]=prefix.split('-').map(Number),items=data.filte
 $('monthname').textContent=y+' 年 '+m+' 月'
 $('after').disabled=prefix>=now().slice(0,7)
 $('before').disabled=prefix==='0001-01'
-$('count').textContent=new Set(items.map(a=>a.slice(0,10))).size+' 天 · '+items.length+' 枚章'
+const study=learn.filter(a=>a.startsWith(prefix))
+$('count').textContent=new Set([...items,...study].map(a=>a.slice(0,10))).size+' 天 · '+items.length+' 枚章'
 $('totals').innerHTML=names.map((n,i)=>'<span style="color:'+inks[i]+'">'+n+' · '+items.filter(a=>+a[10]===i).length+'</span>').join('')
+const won=[0,0,0,0];new Set(study.map(a=>a.slice(0,11))).forEach(x=>won[level(x.slice(0,10),x[10])]++)
+$('medals').innerHTML=[3,2,1].map(l=>'<span>'+medal(l)+TIER[l]+' '+won[l]+'</span>').join('')
 let cells=Array.from('日一二三四五六',v=>'<span>'+v+'</span>').join('')+'<div></div>'.repeat(new Date(prefix+'-01T00:00:00Z').getUTCDay())
 for(let i=1;i<=new Date(Date.UTC(y,m,0)).getUTCDate();i++){
-let d=prefix+'-'+String(i).padStart(2,'0'),hits=[0,1,2,3].filter(k=>set.has(d+k))
-cells+='<button onclick="details(this.value)" value="'+d+'" aria-label="'+d+' '+hits.map(k=>names[k]).join(' ')+'" aria-pressed="'+(day===d)+'" '+(d>now()?'disabled':'')+(d===now()?' aria-current="date"':'')+'>'+i+'<div class="marks '+(fresh&&fresh.startsWith(d)?'pop':'')+'">'+hits.map(seal).join('')+'</div></button>'
+let d=prefix+'-'+String(i).padStart(2,'0'),hits=[0,1,2,3].filter(k=>set.has(d+k)),got=Object.keys(SUB).filter(k=>level(d,k))
+cells+='<button onclick="details(this.value)" value="'+d+'" aria-label="'+d+' '+[...hits.map(k=>names[k]),...got.map(k=>SUB[k].name+TIER[level(d,k)])].join(' ')+'" aria-pressed="'+(day===d)+'" '+(d>now()?'disabled':'')+(d===now()?' aria-current="date"':'')+'>'+i+'<div class="marks '+(fresh&&fresh.startsWith(d)?'pop':'')+'">'+hits.map(seal).join('')+'</div>'+(got.length?'<div class=tags>'+got.map(k=>tag(k,level(d,k))).join('')+'</div>':'')+'</button>'
 }
 $('calendar').innerHTML=cells
-$('note').textContent='點日期看明細或補蓋，休息日可以留白。'
+$('note').textContent='點日期看明細或補蓋，休息日可以留白。小圓標是學習章：A 英文、あ 日文。'
 }
 function draw(fresh){
 $('daily').hidden=mode!==0;$('overview').hidden=mode!==1;$('book').hidden=mode!==2
@@ -256,7 +340,7 @@ $('cards').innerHTML=names.map((x,i)=>{let done=data.includes(t+i),hit=done&&fre
 const got=data.length%8,recent=got?data.slice(-got):[]
 $('spots').innerHTML=Array.from({length:8},(_,i)=>i<got?'<div class="'+(fresh&&recent[i]===fresh?'new':'')+'" style="--ink:'+inks[+recent[i][10]]+'">'+seal(+recent[i][10])+'</div>':'<i class="'+(i===7?'gift':'')+'">'+(i===7?'?':i+1)+'</i>').join('')
 $('left').textContent='再 '+(8-got)+' 枚，換一張阿光貼紙'
-calendar(fresh);if(mode===2)album()
+drawStreak();drawLearn(fresh);calendar(fresh);if(mode===2)album()
 }
 function details(d){pick(d);renderDetails()}
 function renderDetails(){
@@ -264,7 +348,7 @@ function renderDetails(){
  show('<h2>'+day.replaceAll('-',' / ')+'　星期'+'日一二三四五六'[new Date(day+'T00:00:00Z').getUTCDay()]+'</h2><p>這天收集了 '+completed.length+' 枚章</p>'+names.map((x,i)=>{
  let idx=data.indexOf(day+i),done=idx>=0
  return '<div class="entry" style="--ink:'+inks[i]+';--bg:'+bg[i]+'">'+seal(i)+'<div><strong>'+x+'</strong><br><small>'+(tips[i])+'</small></div><button aria-pressed="'+done+'" onclick="editDay('+i+')">'+(done?'✓ 完成':'＋ 蓋章')+'</button></div>'
- }).join(''))
+ }).join('')+Object.keys(SUB).map(k=>subject(k,day,level(day,k)?TIER[level(day,k)]:'')).join(''))
 }
 function dayStamp(i){day=now();stamp(i)}
 function editDay(i){let d=day;$('modal').close();stamp(i);if(!$('modal').open&&d===day)renderDetails()}
@@ -328,9 +412,9 @@ function stamp(i){
  if(mode===0){clearTimeout(surprise);surprise=setTimeout(open,1250)}else open()
  }
 }
-$('backup').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='Sunlight-'+now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+$('backup').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify([...data,...learn])],{type:'application/json'}));a.download='Sunlight-'+now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
 $('restore').onclick=()=>$('file').click()
-$('file').onchange=async e=>{try{let arr=JSON.parse(await e.target.files[0].text());if(!Array.isArray(arr)||!arr.every(a=>typeof a==='string'&&/^\d{4}-\d\d-\d\d[0-3]$/.test(a)&&a.slice(0,10)<=now()&&new Date(a.slice(0,10)).toISOString().startsWith(a.slice(0,10))))throw Error();arr.forEach(a=>data.includes(a)||queueOp(a,1));data=[...new Set([...data,...arr])];p=undefined;save();draw();say('已合併紀錄')}catch{say('請選擇集章冊的備份檔')}e.target.value=''}
+$('file').onchange=async e=>{try{let arr=JSON.parse(await e.target.files[0].text());if(!Array.isArray(arr)||!arr.every(a=>typeof a==='string'&&/^\d{4}-\d\d-\d\d([0-3]|[EJ][1-3])$/.test(a)&&a.slice(0,10)<=now()&&new Date(a.slice(0,10)).toISOString().startsWith(a.slice(0,10))))throw Error();arr.forEach(a=>data.includes(a)||learn.includes(a)||queueOp(a,1));data=[...new Set([...data,...arr.filter(a=>a.length===11)])];learn=[...new Set([...learn,...arr.filter(a=>a.length===12)])];p=undefined;save();draw();say('已合併紀錄')}catch{say('請選擇集章冊的備份檔')}e.target.value=''}
 // ---- 雲端同步（放在 Cloudflare 時才會啟用，直接開檔案就是單機版）----
 // 還沒送出的變更記在 queue，斷線也能蓋章，連上後補傳
 const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{return null}}
@@ -347,7 +431,7 @@ async function sync(){
  syncing=true
  const pass=store('sunlight.pass'),first=!store('sunlight.linked')
  // 第一次連線：把這台原有的章一起帶上去
- if(pass&&first)data.forEach(a=>{if(!(a in queue))queue[a]=1})
+ if(pass&&first)[...data,...learn].forEach(a=>{if(!(a in queue))queue[a]=1})
  const sent={...queue}
  try{
   const res=await fetch('api/sync',{method:'POST',headers:{Authorization:'Bearer '+encodeURIComponent(pass||'')},body:JSON.stringify({ops:pass?sent:{}})})
@@ -357,13 +441,13 @@ async function sync(){
   if(res.status===401){store('sunlight.pass',null);cloudNote('還沒開啟同步，紀錄先存在這台裝置。','輸入通關密語');if(pass)askPass(true);return}
   if(res.status===503)return cloudNote((await res.json()).error==='short'?'通關密語太短，要至少 12 個字。請到 Cloudflare 重設 PASSCODE。':'還沒設定通關密語（PASSCODE，至少 12 個字）。')
   if(!res.ok)throw Error()
-  const list=(await res.json()).data
+  const reply=await res.json(),list=[...reply.data,...(reply.learn||[])]
   Object.keys(sent).forEach(k=>{if(queue[k]===sent[k])delete queue[k]})
   const pending=Object.entries(queue),next=list.filter(a=>queue[a]!==0)
   pending.forEach(([a,on])=>{if(on&&!next.includes(a))next.push(a)})
   store('sunlight.queue',JSON.stringify(queue));store('sunlight.linked','1')
-  const changed=[...next].sort().join()!==[...data].sort().join()
-  data=next;save();if(changed&&!$('modal').open)draw()
+  const changed=[...next].sort().join()!==[...data,...learn].sort().join()
+  data=next.filter(a=>a.length===11);learn=next.filter(a=>a.length===12);save();if(changed&&!$('modal').open)draw()
   cloudNote('已同步 · '+new Date().toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit'}))
  }catch{if(cloud)cloudNote('目前離線，章先存在這台，連上後會自動補傳。')}
  finally{syncing=false;if(again){again=false;sync()}}

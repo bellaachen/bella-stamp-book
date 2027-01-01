@@ -1,7 +1,8 @@
 import { DurableObject } from 'cloudflare:workers'
 
 // 貝拉的集章手冊：網頁本體是靜態檔，這裡只負責 /api/sync 的紀錄同步
-const ID = /^\d{4}-\d\d-\d\d[0-3]$/
+// 習慣章：日期＋0–3；學習章：日期＋科目 E／J＋等級 1–3
+const ID = /^\d{4}-\d\d-\d\d([0-3]|[EJ][1-3])$/
 const json = (body, status = 200) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } })
 const digest = t => crypto.subtle.digest('SHA-256', new TextEncoder().encode(t))
 
@@ -39,6 +40,7 @@ export default {
     try { ops = Object.entries((await request.json()).ops) } catch { return json({ error: 'format' }, 400) }
     if (ops.length > 5000 || !ops.every(([id, on]) => ID.test(id) && (on === 0 || on === 1))) return json({ error: 'format' }, 400)
 
-    return json({ data: await env.BOOK.getByName('bella').sync(ops) })
+    const all = await env.BOOK.getByName('bella').sync(ops)
+    return json({ data: all.filter(id => id.length === 11), learn: all.filter(id => id.length === 12) })
   },
 }
