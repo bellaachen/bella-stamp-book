@@ -133,13 +133,17 @@ dialog .go{background:#527965;color:#fff;padding:10px 22px;min-height:44px}
 .reveal.many{display:flex;flex-wrap:wrap;justify-content:center;gap:0 14px}.reveal.many>div{width:42%}.reveal p{margin:4px 0 10px}
 /* ---- 連續天數 ---- */
 #streak{max-width:452px;margin:0 auto 16px;padding:11px 16px 10px;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:4px 18px;background:#fbf1de;border-radius:16px}
-#streak>strong{font:600 16px Georgia,"Songti TC","Noto Serif TC",serif;color:#8a5526;white-space:nowrap}#streak>strong span{font-size:29px;margin:0 5px;line-height:1}
+#streak>strong{font:600 16px Georgia,"Songti TC","Noto Serif TC",serif;color:var(--c,#8a5526);white-space:nowrap}#streak>strong span{font-size:29px;margin:0 5px;line-height:1}
 #week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;justify-items:center;text-align:center}
 #week i{display:grid;place-items:center;width:100%;max-width:27px;aspect-ratio:1;border-radius:50%;border:1.5px dashed #dcc59d;font:normal 12px/1 system-ui;color:#87633a}
-#week .on{background:#d98f4e;border:0;color:#fff}#week .on svg{width:64%}
+#week .on{background:var(--c,#d98f4e);border:0;color:#fff}#week .on svg{width:64%}
 #week .rest{background:#e1ebd9;border:0;color:#4b6f57}
-#week .today{outline:2px solid #b5743a;outline-offset:1.5px}
+#week .today{outline:2px solid var(--c,#b5743a);outline-offset:1.5px}
 #streak p{grid-column:1/-1;margin:3px 0 0;font-size:13px;letter-spacing:0;color:#7d6144;line-height:1.5}
+#each{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+#each button{display:flex;align-items:baseline;justify-content:center;gap:5px;min-height:44px;align-items:center;padding:0 4px;border-radius:12px;background:#fffaf0;color:var(--ink);font-size:14px;font-weight:600;white-space:nowrap;touch-action:manipulation}
+#each button span{font-weight:500;font-size:13px;color:#6b5443}#each button span u{font:600 18px Georgia;text-decoration:none;margin:0 2px;color:var(--ink)}
+#each button[aria-pressed=true]{background:var(--ink);color:#fff}#each button[aria-pressed=true] :is(span,u){color:#fff}
 /* ---- 學習章 ---- */
 #learn{max-width:452px;margin:0 auto 18px}
 #learn>.row{align-items:baseline}#learn h2{font-size:18px;margin:6px 0}#learn>.row span{font-size:13px;color:#7d6144}
@@ -253,15 +257,21 @@ function streak(days){
  return{run,best,total:on.size,on,rests}
 }
 const allDays=()=>[...data,...learn].map(a=>a.slice(0,10))
+// 個別項目：四種習慣＋兩種課。點一下，上面的天數和七天就換成那一項，再點一次看全部
+const ITEMS=()=>[...names.map((n,i)=>[String(i),n,inks[i]]),...Object.keys(SUB).map(k=>[k,SUB[k].name,SUB[k].ink])]
+const itemDays=k=>[...data,...learn].filter(a=>a[10]===k).map(a=>a.slice(0,10))
+let focus=''
+function lookAt(k){focus=focus===k?'':k;drawStreak();$('each').querySelector('[data-k="'+k+'"]').focus({preventScroll:true})}
 function drawStreak(){
- const t=now(),s=streak(allDays()),yesterday=addDays(t,-1)
+ const item=ITEMS().find(x=>x[0]===focus),t=now(),s=streak(item?itemDays(focus):allDays()),yesterday=addDays(t,-1)
+ $('streak').style.setProperty('--c',item?item[2]:'')
  const note=!s.total?'蓋下第一枚章，就從今天開始數。'
  :!s.run?'今天蓋一枚，就是新的第 1 天。之前累積的都還在。'
  :s.on.has(t)?'':s.rests.has(yesterday)?'昨天休息了，今天蓋一枚就會接上。':'今天還沒蓋章，不急。'
  $('streak').innerHTML='<strong>連續<span>'+s.run+'</span>天</strong><div id=week>'+[6,5,4,3,2,1,0].map(k=>{
  const d=addDays(t,-k),on=s.on.has(d),rest=s.rests.has(d),w='日一二三四五六'[new Date(d+'T00:00:00Z').getUTCDay()]
  return '<i role=img class="'+(on?'on':rest?'rest':'')+(k?'':' today')+'" aria-label="星期'+w+(on?'，有蓋章':rest?'，休息':'')+'">'+(on?'<svg viewBox="18 24 64 54">'+PAW+'</svg>':rest?'休':w)+'</i>'}).join('')+'</div>'
- +'<p>最長 '+s.best+' 天 · 累積 '+s.total+' 天'+(note?'<br>'+note:'')+'</p>'
+ +'<p>'+(item?item[1]:'全部')+'：最長 '+s.best+' 天 · 累積 '+s.total+' 天'+(note?'<br>'+note:'')+'</p><div id=each role=group aria-label="個別連續天數">'+ITEMS().map(([k,n,c])=>'<button data-k='+k+' style="--ink:'+c+'" aria-pressed='+(k===focus)+' onclick="lookAt(this.dataset.k)">'+n+'<span><u>'+streak(itemDays(k)).run+'</u>天</span></button>').join('')+'</div>'
 }
 const tiers=(k,d,fresh)=>'<div class=tiers>'+[1,2,3].map(l=>{const on=level(d,k)===l
  return `<button class="${on&&fresh===d+k+l?'hit2':''}" aria-pressed="${on}" aria-label="${SUB[k].name}${TIER[l]}，${SUB[k].min[l]} 分鐘${on?'，再按一次取消':''}" onclick="setLearn('${d}','${k}',${l})">${medal(l)}<b>${TIER[l]}</b>${SUB[k].min[l]} 分鐘</button>`}).join('')+'</div>'
@@ -302,7 +312,7 @@ $('rules').onclick=()=>show(`<h2>一個習慣，一天一枚</h2><div id=guide>
 <h3>學習章</h3>
 <p>英文課 15 分鐘是銅章、45 分鐘銀章、90 分鐘金章；日文課是 10、15、25 分鐘。看當天的精神選，銅章就算完成。一科一天一枚，做更多就改按更高的。學習章不算進貼紙的 8 枚。</p>
 <h3>連續天數</h3>
-<p>有蓋章或學習章的日子就算一天。休息一天不會中斷，7 天內可以用一次。真的斷了，最長紀錄和累積天數都會留著。</p>
+<p>有蓋章或學習章的日子就算一天。六個項目也各自計算，點一下可以看那一項的最長、累積和最近七天。休息一天不會中斷，7 天內可以用一次。真的斷了，最長紀錄和累積天數都會留著。</p>
 <h3>貼紙</h3>
 <p>每 8 枚換一張阿光貼紙，跨月繼續累積。28 款一般貼紙集滿一輪後，可以重複收藏。另有 9 款隱藏貼紙，在貼紙簿最後兩頁點問號看線索，不會用掉印章。</p></div>`)
 function shiftMonth(step){
