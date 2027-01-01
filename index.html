@@ -157,6 +157,10 @@ dialog .go{background:#527965;color:#fff;padding:10px 22px;min-height:44px}
 .tiers button[aria-pressed=true]{background:#fbf1de}
 .tiers button[aria-pressed=false] .medal{opacity:.4;filter:saturate(.6)}
 .tiers .hit2 .medal{animation:drop .4s backwards}
+/* 單日明細：左右滑換日期 */
+dialog{overflow-x:hidden;overscroll-behavior:contain}dialog:focus{outline:none}
+dialog.dayview,dialog.dayview *{touch-action:pan-y}
+.daybar{display:flex;align-items:center;justify-content:space-between;gap:4px}.daybar h2{margin:0;flex:1}.daybar button{font-size:24px;line-height:1;min-width:44px;min-height:44px;background:none}
 dialog .entry{flex-wrap:wrap}dialog .entry .tiers{width:100%;margin-top:-4px}dialog .entry .tiers button{margin:0;background:none;color:#5d4a3d;min-height:0;font-size:12px}dialog .entry .tiers button[aria-pressed=true]{background:#fff;color:#5d4a3d}
 #calendar .tag{width:25%;max-width:23px}
 #medals{display:flex;justify-content:center;gap:16px;font-size:14px;margin:0 0 10px;color:#6b5443}#medals span{display:inline-flex;align-items:center;gap:4px}#medals .medal{width:22px}
@@ -173,7 +177,7 @@ button:focus-visible{outline:3px solid #527965;outline-offset:2px}
 <div id=streak></div><section id=cards></section><div id=levels></div><div id=points><div id=message role=status></div><div id=spots aria-hidden=true></div><div id=left></div></div></div>
 <article id=overview hidden><div class=row><strong id=count></strong><button id=current onclick="pick(now())">回到本月</button></div><div id=months><div id=monthbar class=row><button id=before aria-label=上個月>‹</button><strong id=monthname></strong><button id=after aria-label=下個月>›</button></div><div id=totals></div><div id=medals></div><div id=calendar></div><div id=note></div></div></article><div id=book hidden><div id=sheets tabindex=0 aria-label="阿光的貼紙簿"></div><div id=flip><button id=prev aria-label=上一頁>‹</button><span id=pageno></span><button id=next aria-label=下一頁>›</button></div></div>
 <footer><span id=status>單機版 · 紀錄保存在此瀏覽器。<a href="https://bella-stamp-book-27.dream07cat.chatgpt.site">開啟私人同步版 ↗</a></span><div><button id=backup>匯出備份</button><button id=restore>匯入備份</button><input hidden type=file id=file accept=".json"></div></footer></main>
-<dialog id=modal><div id=content></div><form method=dialog><button>關閉</button></form></dialog><div role=status id=toast></div>
+<dialog id=modal tabindex=-1><div id=content></div><form method=dialog><button>關閉</button></form></dialog><div role=status id=toast></div>
 <script>
 const $=id=>document.getElementById(id), names=['運動','閱讀','畫畫','英文','日文'], tips=['伸展或走路 5 分鐘','讀完 1 頁','畫 1 幅小塗鴉','開口說 1 句英文','唸出 1 句日文'],inks=['#ad4d36','#367360','#99598c','#416b9b','#96690f'],bg=['#ffe2d8','#d5efdf','#f7dfef','#dceaff','#fbebbd']
 const icons=[
@@ -294,7 +298,18 @@ function setLearn(d,k,l){
  if(open&&!$('modal').open&&d===day)renderDetails()
 }
 function say(t){clearTimeout(timer);$('toast').textContent=t;timer=setTimeout(()=>$('toast').textContent='',2100)}
-function show(html){$('content').innerHTML=html;$('modal').showModal()}
+function show(html){
+ const box=$('modal');$('content').innerHTML=html;box.classList.remove('dayview')
+ if(!box.open)box.showModal()
+ if(!$('pass'))box.focus({preventScroll:true})
+}
+// 點彈窗外面就關閉。按下和放開都要在外面，密語打到一半時不關
+{
+ const box=$('modal'),outside=e=>{const b=box.getBoundingClientRect();return e.target===box&&(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)}
+ let pressed=false
+ box.addEventListener('pointerdown',e=>{pressed=outside(e)})
+ box.addEventListener('click',e=>{if(pressed&&outside(e)&&!($('pass')&&$('pass').value))box.close();pressed=false})
+}
 let mode=0
 function view(index,keep=false){
  mode=index
@@ -309,7 +324,7 @@ $('rules').onclick=()=>show(`<h2>一個習慣，一天一枚</h2><div id=guide>
 <h3>同一件事也可以拿兩枚</h3>
 <p>例如讀完一頁英文書，還唸了一句，就能蓋閱讀和英文。一天最多 5 枚，同一類多做幾次仍是 1 枚。</p>
 <h3>照自己的步調收集</h3>
-<p>蓋錯了，再按一次就能取消，貼紙數會跟著更新。按台北時間換日。忘記時到「整月」點日期補蓋。休息不扣章。</p>
+<p>蓋錯了，再按一次就能取消，貼紙數會跟著更新。按台北時間換日。忘記時到「整月」點日期補蓋，打開後左右滑可以換日期。休息不扣章。</p>
 <h3>連續天數</h3>
 <p>有蓋章的日子就算一天。五種章也各自計算，點一下可以看那一項的最長、累積和最近七天。休息一天不會中斷，7 天內可以用一次。真的斷了，最長紀錄和累積天數都會留著。</p>
 <h3>貼紙</h3>
@@ -353,10 +368,54 @@ drawStreak();drawLevels(fresh);calendar(fresh);if(mode===2)album()
 function details(d){pick(d);renderDetails()}
 function renderDetails(){
  const completed=data.filter(a=>a.slice(0,10)===day)
- show('<h2>'+day.replaceAll('-',' / ')+'　星期'+'日一二三四五六'[new Date(day+'T00:00:00Z').getUTCDay()]+'</h2><p>這天收集了 '+completed.length+' 枚章</p>'+names.map((x,i)=>{
+ show('<div class=daybar><button aria-label=前一天 onclick="turnDay(-1)">‹</button><h2 aria-live=polite>'+day.replaceAll('-',' / ')+'　星期'+'日一二三四五六'[new Date(day+'T00:00:00Z').getUTCDay()]+'</h2><button aria-label=後一天 onclick="turnDay(1)"'+(day>=now()?' disabled':'')+'>›</button></div><p>這天收集了 '+completed.length+' 枚章</p>'+names.map((x,i)=>{
  let idx=data.indexOf(day+i),done=idx>=0
  return '<div class="entry" style="--ink:'+inks[i]+';--bg:'+bg[i]+'">'+seal(i)+'<div><strong>'+x+'</strong><br><small>'+(tips[i])+'</small></div><button aria-pressed="'+done+'" onclick="editDay('+i+')">'+(done?'✓ 完成':'＋ 蓋章')+'</button>'+(subOf(i)?tiers(subOf(i),day):'')+'</div>'
  }).join(''))
+ $('modal').classList.add('dayview')
+}
+// 往左滑是後一天、往右滑是前一天，最多到今天
+const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches
+let turning=false
+async function turnDay(k,from=0){
+ const d=addDays(day,k),el=$('content')
+ if(turning||d>now())return
+ turning=true
+ try{
+  if(!calm())await el.animate([{transform:`translateX(${from}px)`,opacity:1-Math.abs(from)/500},{transform:`translateX(${-k*90}px)`,opacity:0}],{duration:110,easing:'ease-in'}).finished
+  el.style.transform=el.style.opacity=''
+  if(!$('modal').open)return
+  pick(d);renderDetails()
+  if(!calm())el.animate([{transform:`translateX(${k*70}px)`,opacity:0},{transform:'none',opacity:1}],{duration:170,easing:'ease-out'})
+ }finally{turning=false}
+}
+{
+ const box=$('modal'),el=$('content')
+ let x0,y0,t0,dx=0,state='',swiped=0
+ const reset=()=>{if(el.style.transform&&!calm())el.animate([{transform:el.style.transform,opacity:el.style.opacity},{transform:'none',opacity:1}],{duration:180,easing:'ease-out'});el.style.transform=el.style.opacity='';state=''}
+ box.addEventListener('touchstart',e=>{
+  if(state==='x')reset()
+  state=e.touches.length===1&&box.classList.contains('dayview')&&!turning?'?':''
+  x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=e.timeStamp;dx=0
+ },{passive:true})
+ box.addEventListener('touchmove',e=>{
+  if(!state)return
+  dx=e.touches[0].clientX-x0;const dy=e.touches[0].clientY-y0
+  if(state==='?'){if(Math.hypot(dx,dy)<10)return;state=Math.abs(dx)>Math.abs(dy)*1.2?'x':'';if(!state)return}
+  // 今天之後還沒到，往左滑只會輕輕拉一下
+  const shift=dx<0&&day>=now()?dx*.2:dx
+  el.style.transform=`translateX(${shift}px)`;el.style.opacity=1-Math.min(Math.abs(shift)/500,.5)
+ },{passive:true})
+ box.addEventListener('touchend',e=>{
+  if(state!=='x')return
+  swiped=e.timeStamp
+  const k=dx<0?1:-1,far=Math.abs(dx)>70||(Math.abs(dx)>30&&e.timeStamp-t0<250)
+  if(far&&addDays(day,k)<=now()){state='';turnDay(k,dx)}else reset()
+ })
+ box.addEventListener('touchcancel',()=>{if(state==='x')reset();state=''})
+ // 從按鈕上開始滑時，放開手指不算按下去
+ box.addEventListener('click',e=>{if(swiped&&e.timeStamp-swiped<350){e.stopPropagation();e.preventDefault()}},true)
+ box.addEventListener('keydown',e=>{if(box.classList.contains('dayview')&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();turnDay(e.key==='ArrowRight'?1:-1)}})
 }
 function dayStamp(i){day=now();stamp(i)}
 function editDay(i){let d=day;$('modal').close();stamp(i);if(!$('modal').open&&d===day)renderDetails()}
