@@ -30,7 +30,8 @@ export class StampBook extends DurableObject {
 export default {
   async fetch(request, env) {
     if (new URL(request.url).pathname !== '/api/sync') return env.ASSETS.fetch(request)
-    if (!env.PASSCODE || env.PASSCODE.length < 12) return json({ error: 'setup' }, 503)
+    if (!env.PASSCODE) return json({ error: 'setup' }, 503)
+    if (env.PASSCODE.length < 12) return json({ error: 'short' }, 503)
     if (!(await allowed(request, env.PASSCODE))) return json({ error: 'passcode' }, 401)
     if (request.method !== 'POST') return json({ error: 'method' }, 405)
 
