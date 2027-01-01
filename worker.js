@@ -1,8 +1,8 @@
 import { DurableObject } from 'cloudflare:workers'
 
 // 貝拉的集章手冊：網頁本體是靜態檔，這裡只負責 /api/sync 的紀錄同步
-// 章：日期＋0–4；英文、日文的等級：日期＋科目 E／J＋等級 1–3
-const ID = /^\d{4}-\d\d-\d\d([0-4]|[EJ][1-3])$/
+// 章：日期＋0–4；等級：日期＋科目（M 運動、R 閱讀、E 英文、J 日文）＋等級 1–3
+const ID = /^\d{4}-\d\d-\d\d([0-4]|[EJMR][1-3])$/
 const json = (body, status = 200) => Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } })
 const digest = t => crypto.subtle.digest('SHA-256', new TextEncoder().encode(t))
 
