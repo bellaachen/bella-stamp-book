@@ -51,27 +51,27 @@ header p{font-size:clamp(12px,2vw,15px);letter-spacing:.02em;line-height:1.7;tex
 .switch #today,.switch button{font-size:16px;min-width:90px;min-height:44px;padding:8px 17px;color:#675043}
 .switch button[aria-pressed=true],.switch #today[aria-pressed=true]{background:#527965;color:white}
 .dailyhead{margin:22px 0 14px}.dailyhead button,#current{font-size:14px;color:#517560;text-decoration:underline;text-underline-offset:4px}
-:is(#cards,#cards2,#cards3) button{position:relative;touch-action:manipulation}:is(#cards,#cards2,#cards3) button[aria-pressed=false] svg{opacity:.62}
-:is(#cards,#cards2,#cards3) button[aria-pressed=true] b{background:white;color:var(--ink)}
-:is(#cards,#cards2,#cards3) span{letter-spacing:0;margin:6px 0 12px;font-size:13px}
+:is(#cards0,#cards,#cards2,#cards3) button{position:relative;touch-action:manipulation}:is(#cards0,#cards,#cards2,#cards3) button[aria-pressed=false] svg{opacity:.62}
+:is(#cards0,#cards,#cards2,#cards3) button[aria-pressed=true] b{background:white;color:var(--ink)}
+:is(#cards0,#cards,#cards2,#cards3) span{letter-spacing:0;margin:6px 0 12px;font-size:13px}
 #guide{text-align:left;line-height:1.75}#guide p{font-size:15px;color:#534238}#guide h3{font-size:16px;margin:14px 0 4px;color:#41735f}
 footer{border-top:1px dashed #dacbb7;padding-top:10px;margin-top:20px}
-#overview #totals{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:12px 0 10px;text-align:center;font-weight:600;line-height:1.4}#totals small{display:block;font-size:13px;letter-spacing:0;font-weight:500;color:#6b5443}
-@media(max-width:640px){:is(#cards,#cards2,#cards3){grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}:is(#cards,#cards2,#cards3) .seal{width:62px}:is(#cards,#cards2,#cards3) button{padding:11px 0}:is(#cards,#cards2,#cards3) span{font-size:12px;margin:4px 0 8px}:is(#cards,#cards2,#cards3) b{padding:6px 15px}.dailyhead{margin:12px 0 9px}#message{font-size:14px;margin:16px 0;padding:10px 4px}.switch{margin-top:12px}.switch button,.switch #today{min-width:76px}#heading{font-size:16px}#rules{font-size:13px;padding:6px}}
+#overview #totals{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin:12px 0 10px;text-align:center;font-weight:600;line-height:1.4}#totals small{display:block;font-size:13px;letter-spacing:0;font-weight:500;color:#6b5443}
+@media(max-width:640px){:is(#cards0,#cards,#cards2,#cards3){grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}:is(#cards0,#cards,#cards2,#cards3) .seal{width:62px}:is(#cards0,#cards,#cards2,#cards3) button{padding:11px 0}:is(#cards0,#cards,#cards2,#cards3) span{font-size:12px;margin:4px 0 8px}:is(#cards0,#cards,#cards2,#cards3) b{padding:6px 15px}.dailyhead{margin:12px 0 9px}#message{font-size:14px;margin:16px 0;padding:10px 4px}.switch{margin-top:12px}.switch button,.switch #today{min-width:76px}#heading{font-size:16px}#rules{font-size:13px;padding:6px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-:is(#cards,#cards2,#cards3){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:452px;margin:0 auto;gap:clamp(10px,3vw,24px);padding:5px 0}
-:is(#cards,#cards2,#cards3) button{display:grid;place-items:center;aspect-ratio:1;width:100%;min-width:0;border-radius:50%;background:#fffdf7;border:2px dashed color-mix(in srgb,var(--ink) 42%,transparent);box-shadow:none;padding:0;transform:none;isolation:isolate;container-type:inline-size;transition:none}
-:is(#cards,#cards2,#cards3) button:active{scale:.96}
-:is(#cards,#cards2,#cards3) .face{display:flex;flex-direction:column;align-items:center;justify-content:center;position:absolute;inset:5%;border-radius:50%;border:1px dotted color-mix(in srgb,var(--ink) 44%,transparent);gap:2cqw;font-size:12cqw;font-weight:800;line-height:1.15}
-:is(#cards,#cards2,#cards3) .face .seal{width:35cqw;max-width:none;margin:0;transform:none}
-:is(#cards,#cards2,#cards3) .face span{font-size:min(7.9cqw,15px);margin:0;color:#725d51}
-:is(#cards,#cards2,#cards3) .face b{font-size:min(8cqw,16px);padding:2cqw 5cqw;letter-spacing:0}
-@media(max-width:540px){#sheet{grid-template-columns:repeat(3,1fr);gap:8px 4px}#sheet button{font-size:12px}:is(#cards,#cards2,#cards3){max-width:380px}#book{padding:18px 12px}}
-@media(prefers-reduced-motion:reduce){:is(#cards,#cards2,#cards3) button.hit,:is(#cards,#cards2,#cards3) button.hit:after{animation:none}}
+:is(#cards0,#cards,#cards2,#cards3){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:452px;margin:0 auto;gap:clamp(10px,3vw,24px);padding:5px 0}
+:is(#cards0,#cards,#cards2,#cards3) button{display:grid;place-items:center;aspect-ratio:1;width:100%;min-width:0;border-radius:50%;background:#fffdf7;border:2px dashed color-mix(in srgb,var(--ink) 42%,transparent);box-shadow:none;padding:0;transform:none;isolation:isolate;container-type:inline-size;transition:none}
+:is(#cards0,#cards,#cards2,#cards3) button:active{scale:.96}
+:is(#cards0,#cards,#cards2,#cards3) .face{display:flex;flex-direction:column;align-items:center;justify-content:center;position:absolute;inset:5%;border-radius:50%;border:1px dotted color-mix(in srgb,var(--ink) 44%,transparent);gap:2cqw;font-size:12cqw;font-weight:800;line-height:1.15}
+:is(#cards0,#cards,#cards2,#cards3) .face .seal{width:35cqw;max-width:none;margin:0;transform:none}
+:is(#cards0,#cards,#cards2,#cards3) .face span{font-size:min(7.9cqw,15px);margin:0;color:#725d51}
+:is(#cards0,#cards,#cards2,#cards3) .face b{font-size:min(8cqw,16px);padding:2cqw 5cqw;letter-spacing:0}
+@media(max-width:540px){#sheet{grid-template-columns:repeat(3,1fr);gap:8px 4px}#sheet button{font-size:12px}:is(#cards0,#cards,#cards2,#cards3){max-width:380px}#book{padding:18px 12px}}
+@media(prefers-reduced-motion:reduce){:is(#cards0,#cards,#cards2,#cards3) button.hit,:is(#cards0,#cards,#cards2,#cards3) button.hit:after{animation:none}}
 
 
 /* ---- 蓋章 ---- */
-:is(#cards,#cards2,#cards3) button[aria-pressed=true]{border-color:transparent;background:#fffdf7}
+:is(#cards0,#cards,#cards2,#cards3) button[aria-pressed=true]{border-color:transparent;background:#fffdf7}
 .ink{position:absolute;inset:-1%;width:102%;height:102%;rotate:var(--tilt);color:var(--ink)}
 .hit .ink{animation:inked .95s backwards}
 .hit{animation:thud .95s}
@@ -140,13 +140,15 @@ dialog .go{background:#527965;color:#fff;padding:10px 22px;min-height:44px}
 #week .rest{background:#e1ebd9;border:0;color:#4b6f57}
 #week .today{outline:2px solid var(--c,#b5743a);outline-offset:1.5px}
 #streak p{grid-column:1/-1;margin:3px 0 0;font-size:13px;letter-spacing:0;color:#7d6144;line-height:1.5}
-#each{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:8px}
+#each{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;margin-top:8px}
+/* 七項排成 4＋3 */
+:is(#each,#totals)>*{grid-column:span 3}:is(#each,#totals)>:nth-child(n+5){grid-column:span 4}
 #each button{display:grid;justify-items:center;padding:7px 0 6px;border-radius:12px;background:#fffaf0;color:var(--ink);font-size:14px;font-weight:600;line-height:1.3;white-space:nowrap;touch-action:manipulation}
 #each button span{font-weight:500;font-size:13px;color:#6b5443}#each button span u{font:600 19px Georgia;text-decoration:none;margin-right:2px;color:var(--ink)}
 #each button[aria-pressed=true]{background:var(--ink);color:#fff}#each button[aria-pressed=true] :is(span,u){color:#fff}
-/* ---- 五枚章：有時間的四枚在上面，等級掛在自己的章下面；畫畫在最後 ---- */
+/* ---- 七枚章：有時間的六枚在上面，等級掛在自己的章下面；畫畫在最後 ---- */
 #cards3{grid-template-columns:minmax(0,1fr)!important;width:100%;margin:0!important}
-:is(#cards,#cards2,#cards3) .got{position:absolute;right:1%;top:2%;width:30%;z-index:2;filter:drop-shadow(0 1px 2px #4a2e1a66)}
+:is(#cards0,#cards,#cards2,#cards3) .got{position:absolute;right:1%;top:2%;width:30%;z-index:2;filter:drop-shadow(0 1px 2px #4a2e1a66)}
 .hit .got{animation:inked .95s backwards}
 .tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;--ink:inherit}
 .tiers button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 0 4px;min-height:44px;border-radius:12px;font-size:13px;font-weight:500;line-height:1.3;letter-spacing:0;white-space:nowrap;color:#5d4a3d;background:none;touch-action:manipulation}
@@ -172,25 +174,27 @@ dialog .entry{flex-wrap:wrap;row-gap:4px;margin:8px 0}dialog .entry .tiers{width
 button:focus-visible{outline:3px solid #527965;outline-offset:2px}
 @media(max-width:700px){.leaf{flex-basis:100%;scroll-snap-align:start!important}.leaf:nth-child(n){box-shadow:none}#points{padding:12px 10px}#spots{gap:3px}#book{margin-top:16px}}
 @media(prefers-reduced-motion:reduce){.stamper{display:none}.foil:after{display:none}*{animation:none!important}}
-@media(max-width:580px){#calendar .tag{width:50%}}
+@media(max-width:580px){#calendar .tag{width:50%}#calendar .many{width:100%}#calendar .many :is(.seal,.tag){width:33.3%}}
 @media(max-width:360px){#totals{font-size:12px}}
 </style>
 <svg width=0 height=0 style="position:absolute" aria-hidden=true><filter id=inky x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type=fractalNoise baseFrequency=".045" numOctaves=2 seed=4 result=w /><feDisplacementMap in=SourceGraphic in2=w scale=2.6 result=e /><feTurbulence type=fractalNoise baseFrequency=".55" numOctaves=2 seed=9 /><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -9 6.8" result=n /><feComposite in=e in2=n operator=in /></filter><defs><linearGradient id=metal1 x1=0 y1=0 x2=1 y2=1><stop stop-color="#e3ae84"/><stop offset=.5 stop-color="#bd7c4e"/><stop offset=1 stop-color="#99592f"/></linearGradient><linearGradient id=metal2 x1=0 y1=0 x2=1 y2=1><stop stop-color="#e9eef2"/><stop offset=.5 stop-color="#aab6c1"/><stop offset=1 stop-color="#7f8d9a"/></linearGradient><linearGradient id=metal3 x1=0 y1=0 x2=1 y2=1><stop stop-color="#fbe6a0"/><stop offset=.5 stop-color="#e3b244"/><stop offset=1 stop-color="#b98320"/></linearGradient></defs></svg>
 <main><header><i></i><div><small>✦　BELLA’S STAMP BOOK</small><h1>貝拉的集章手冊</h1><p>每天前進一點點，<wbr>今天都比昨天的自己更好</p></div><div id=art style="display:contents"></div></header>
 <div class="switch" role="group" aria-label="翻閱手冊"><button id=today onclick="view(0)">今天</button><button id=monthly onclick="view(1)">整月</button><button id=collection onclick="view(2)">收藏</button></div>
 <div id=daily><div class="row dailyhead"><h2 id=heading></h2><button id=rules>怎麼集章？</button></div>
-<div id=streak></div><section id=cards></section><div class=levels id=levels></div><section id=cards2></section><div class=levels id=levels2></div><div class=last><section id=cards3></section><div id=time></div></div><div id=points><div id=message role=status></div><div id=spots aria-hidden=true></div><div id=left></div></div></div>
+<div id=streak></div><section id=cards0></section><div class=levels id=levels0></div><section id=cards></section><div class=levels id=levels></div><section id=cards2></section><div class=levels id=levels2></div><div class=last><section id=cards3></section><div id=time></div></div><div id=points><div id=message role=status></div><div id=spots aria-hidden=true></div><div id=left></div></div></div>
 <article id=overview hidden><div class=row><strong id=count></strong><button id=current onclick="pick(now())">回到本月</button></div><div id=months><div id=monthbar class=row><button id=before aria-label=上個月>‹</button><strong id=monthname></strong><button id=after aria-label=下個月>›</button></div><div id=totals></div><div id=medals></div><div id=calendar></div><div id=note></div></div></article><div id=book hidden><div id=sheets tabindex=0 aria-label="阿光的貼紙簿"></div><div id=flip><button id=prev aria-label=上一頁>‹</button><span id=pageno></span><button id=next aria-label=下一頁>›</button></div></div>
 <footer><span id=status>單機版 · 紀錄保存在此瀏覽器。<a href="https://bella-stamp-book-27.dream07cat.chatgpt.site">開啟私人同步版 ↗</a></span><div><button id=backup>匯出備份</button><button id=restore>匯入備份</button><input hidden type=file id=file accept=".json"></div></footer></main>
 <dialog id=modal tabindex=-1><div id=content></div><form method=dialog><button>關閉</button></form></dialog><div role=status id=toast></div>
 <script>
-const $=id=>document.getElementById(id), names=['運動','閱讀','畫畫','英文','日文'], tips=['伸展或走路 5 分鐘','讀完 1 頁','畫 1 幅小塗鴉','開口說 1 句英文','唸出 1 句日文'],inks=['#ad4d36','#367360','#99598c','#416b9b','#96690f'],bg=['#ffe2d8','#d5efdf','#f7dfef','#dceaff','#fbebbd']
+const $=id=>document.getElementById(id), names=['運動','閱讀','畫畫','英文','日文','早晨冥想','夜間冥想'], tips=['伸展或走路 5 分鐘','讀完 1 頁','畫 1 幅小塗鴉','開口說 1 句英文','唸出 1 句日文','醒來靜坐 1 分鐘','睡前靜坐 1 分鐘'],inks=['#ad4d36','#367360','#99598c','#416b9b','#96690f','#b65f10','#5a5299'],bg=['#ffe2d8','#d5efdf','#f7dfef','#dceaff','#fbebbd','#ffe5c9','#e4e0fa']
 const icons=[
 '<g transform="rotate(-32 50 50)"><rect x="25" y="46" width="50" height="9" rx="4" fill="#ffedc1"/><path d="M18 40h12v21H18zM70 40h12v21H70Z" fill="#eb9f81"/><rect x="26" y="32" width="12" height="37" rx="5" fill="#f6b59a"/><rect x="62" y="32" width="12" height="37" rx="5" fill="#f6b59a"/></g><path d="M32 23v10m-5-5h10M71 64v9m-5-5h10"/>',
 '<path fill="#7ba999" d="M21 35Q37 30 50 40Q63 30 79 35V72Q63 68 50 76Q37 68 21 72Z"/><path fill="#fff9e5" d="M25 29Q39 26 50 35Q61 26 75 29V65Q61 62 50 71Q39 62 25 65ZM50 35V70"/><path fill="#ecab79" d="M60 30v20l4-4 4 2V29Z"/><path d="M31 41l12 3m-12 5 12 3m-12 5 10 2"/>',
 '<path fill="#fff4d9" d="M51 23C15 20 10 71 40 76Q55 79 52 66Q49 56 63 61C84 68 85 30 51 23Z"/><circle cx="32" cy="49" r="5" fill="#dd8264"/><circle cx="41" cy="36" r="5" fill="#f1c75e"/><circle cx="56" cy="35" r="5" fill="#81bbaf"/><circle cx="37" cy="63" r="4" fill="white"/><path fill="#e1a574" d="M51 72L76 24Q82 18 81 29L57 76Z"/><path fill="#b88abd" d="M58 64Q47 59 46 77Q60 80 58 64Z"/>',
 '<path fill="#fffaf0" d="M22 45C22 14 79 13 79 45Q79 70 49 69L32 78L35 66Q22 61 22 45Z"/><text x="50" y="56" font-family="Georgia" text-anchor="middle" font-size="29" stroke="none" fill="currentColor">Hi</text><path d="M74 20v12m-6-6h12" stroke="#d49952"/>',
-'<path fill="#fffaf0" d="M50 30C42 12 66 12 58 29C74 18 86 38 68 46C88 52 78 74 61 65C64 86 38 86 41 66C22 75 13 52 33 46C14 38 27 17 43 29Z" transform="translate(-.5 1)"/><text x="50" y="58" font-family="system-ui,sans-serif" font-weight="700" text-anchor="middle" font-size="27" stroke="none" fill="currentColor">あ</text>']
+'<path fill="#fffaf0" d="M50 30C42 12 66 12 58 29C74 18 86 38 68 46C88 52 78 74 61 65C64 86 38 86 41 66C22 75 13 52 33 46C14 38 27 17 43 29Z" transform="translate(-.5 1)"/><text x="50" y="58" font-family="system-ui,sans-serif" font-weight="700" text-anchor="middle" font-size="27" stroke="none" fill="currentColor">あ</text>',
+'<circle cx="50" cy="33" r="8.5" fill="#ffc766"/><path d="M50 15v4M50 15v4M32 33h4M64 33h4M37.300 20.300l2.800 2.800M62.700 20.300l-2.800 2.800" stroke="#d49952"/><path fill="#f9c8a4" d="M50 77Q31 81 20 66Q36 61 50 77ZM50 77Q69 81 80 66Q64 61 50 77Z"/><path fill="#fbd9bd" d="M50 77Q33 72 34 55Q47 60 50 77ZM50 77Q67 72 66 55Q53 60 50 77Z"/><path fill="#fff1e2" d="M50 49Q61 63 50 77Q39 63 50 49Z"/>',
+'<path fill="#ffe08f" d="M52 17A13 13 0 1 0 64 36A11.500 11.500 0 0 1 52 17Z"/><path d="M69 17v6m-3-3h6M31 25v5m-2.500-2.500h5" stroke="#d49952"/><path fill="#bdb5e8" d="M50 77Q31 81 20 66Q36 61 50 77ZM50 77Q69 81 80 66Q64 61 50 77Z"/><path fill="#d2ccf3" d="M50 77Q33 72 34 55Q47 60 50 77ZM50 77Q67 72 66 55Q53 60 50 77Z"/><path fill="#f1eeff" d="M50 49Q61 63 50 77Q39 63 50 49Z"/>']
 function seal(i){return '<svg class=seal viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><circle cx="50" cy="50" r="44" fill="'+bg[i]+'" stroke="'+bg[i]+'" stroke-width="10" stroke-dasharray=".4 11.1"/><circle cx="50" cy="50" r="41" stroke-width="1.3" stroke-dasharray="2 3"/>'+icons[i]+'</svg>'}
 // 貼紙圖：0–27 一般款（依收集順序），28 之後是隱藏款
 const ART=[
@@ -241,7 +245,7 @@ $('art').innerHTML=art(8)
 // 蓋下去的印：單色油墨、兩圈外框、上弧是習慣、下弧是日期
 function inkMark(i,d){
  const tilt=[-9,7,-4,11,5,-12,3][(Number(d.slice(8))+i*3)%7]
- return `<svg class=ink viewBox="0 0 200 200" style="--tilt:${tilt}deg" fill=none stroke=currentColor aria-hidden=true><g filter="url(#inky)"><circle cx=100 cy=100 r=94 stroke-width=5 /><circle cx=100 cy=100 r=86.5 stroke-width=1.6 /><circle cx=100 cy=100 r=50 fill=currentColor stroke=none /><g transform="translate(58 58) scale(.84)" stroke-width=2.6 stroke-linejoin=round stroke-linecap=round>${icons[i].replace(/fill="(?!none|currentColor)[^"]*"/g,'fill="#fffdf7"').replace('stroke="#d49952"','stroke="#fffdf7"').replace(/<path d="(M32 23v10|M71)/,'<path stroke="#fffdf7" d="$1')}</g><path id=up${i} d="M39.5 100A60.5 60.5 0 0 1 160.5 100"/><path id=lo${i} d="M21 100A79 79 0 0 0 179 100"/><g fill=currentColor stroke=none text-anchor=middle font-weight=800><text font-size=21 letter-spacing=8><textPath href="#up${i}" startOffset="51.5%">${names[i]}</textPath></text><text font-size=16.5 font-family=Georgia letter-spacing=1.6><textPath href="#lo${i}" startOffset="50%">${d.replaceAll('-','.')}</textPath></text><circle cx=27 cy=108 r=3.2 /><circle cx=173 cy=108 r=3.2 /></g></g></svg>`.replace(/(<path id=(up|lo)\d )/g,'$1stroke=none ')
+ return `<svg class=ink viewBox="0 0 200 200" style="--tilt:${tilt}deg" fill=none stroke=currentColor aria-hidden=true><g filter="url(#inky)"><circle cx=100 cy=100 r=94 stroke-width=5 /><circle cx=100 cy=100 r=86.5 stroke-width=1.6 /><circle cx=100 cy=100 r=50 fill=currentColor stroke=none /><g transform="translate(58 58) scale(.84)" stroke-width=2.6 stroke-linejoin=round stroke-linecap=round>${icons[i].replace(/fill="(?!none|currentColor)[^"]*"/g,'fill="#fffdf7"').replace('stroke="#d49952"','stroke="#fffdf7"').replace(/<path d="(M32 23v10|M71)/,'<path stroke="#fffdf7" d="$1')}</g><path id=up${i} d="M39.5 100A60.5 60.5 0 0 1 160.5 100"/><path id=lo${i} d="M21 100A79 79 0 0 0 179 100"/><g fill=currentColor stroke=none text-anchor=middle font-weight=800><text font-size=${names[i].length>2?'20 letter-spacing=2':'21 letter-spacing=8'}><textPath href="#up${i}" startOffset="${names[i].length<3?51.5:level(d,subOf(i))?41:50.5}%">${names[i]}</textPath></text><text font-size=16.5 font-family=Georgia letter-spacing=1.6><textPath href="#lo${i}" startOffset="50%">${d.replaceAll('-','.')}</textPath></text><circle cx=27 cy=108 r=3.2 /><circle cx=173 cy=108 r=3.2 /></g></g></svg>`.replace(/(<path id=(up|lo)\d )/g,'$1stroke=none ')
 }
 const STAMPER='<svg class=stamper viewBox="0 0 120 130" aria-hidden=true><ellipse cx=60 cy=20 rx=23 ry=18 fill="#c98a55"/><ellipse cx=53 cy=13 rx=9 ry=5 fill="#eabf8e"/><path d="M50 32h20l5 42H45Z" fill="#b87743"/><path d="M53 34h5l-2 40h-6Z" fill="#dca873"/><path d="M24 84Q24 72 38 72H82Q96 72 96 84V100H24Z" fill="#c98a55"/><path d="M30 83Q31 77 40 77H70" stroke="#eabf8e" stroke-width=4 fill=none stroke-linecap=round /><rect x=18 y=98 width=84 height=13 rx=4 fill="#a56638"/><rect x=22 y=111 width=76 height=9 rx=3 fill="var(--ink)"/></svg>'
 const now=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei'}).format(new Date()),key='sunlight.v1'
@@ -252,7 +256,7 @@ let learn=[]
 try{learn=JSON.parse(localStorage.getItem('sunlight.learn')||'[]')}catch{warn()}
 function save(){try{localStorage.setItem(key,JSON.stringify(data));localStorage.setItem('sunlight.learn',JSON.stringify(learn))}catch{warn()}}
 // ---- 英文、日文章的等級：紀錄是「日期＋科目＋等級」，例如 2027-01-06E2，跟著當天那枚章走 ----
-const TIER=['','銅章','銀章','金章'],SUB={M:{i:0,mark:'<path d="M9 15h12M9 9.5v11M21 9.5v11M5.5 12v6M24.5 12v6" stroke="#fff" stroke-width=3 stroke-linecap=round />',min:[0,15,30,60]},R:{i:1,mark:'<path d="M15 11Q11 7.5 5.5 9v11.500Q11 19 15 22Q19 19 24.500 20.500V9Q19 7.500 15 11Z" fill="#fff"/>',min:[0,15,30,60]},E:{i:3,mark:'A',min:[0,15,45,90]},J:{i:4,mark:'あ',min:[0,10,15,25]}},ORDER=[0,1,3,4,2],subOf=i=>Object.keys(SUB).find(k=>SUB[k].i===i)
+const TIER=['','銅章','銀章','金章'],SUB={M:{i:0,mark:'<path d="M9 15h12M9 9.5v11M21 9.5v11M5.5 12v6M24.5 12v6" stroke="#fff" stroke-width=3 stroke-linecap=round />',min:[0,15,30,60]},R:{i:1,mark:'<path d="M15 11Q11 7.5 5.5 9v11.500Q11 19 15 22Q19 19 24.500 20.500V9Q19 7.500 15 11Z" fill="#fff"/>',min:[0,15,30,60]},E:{i:3,mark:'A',min:[0,15,45,90]},J:{i:4,mark:'あ',min:[0,10,15,25]},S:{i:5,mark:'<circle cx=15 cy=15 r=4.500 fill="#fff"/><path d="M15 5v3M15 22v3M5 15h3M22 15h3M8 8l2 2M20 20l2 2M22 8l-2 2M10 20l-2 2" stroke="#fff" stroke-width=2.200 stroke-linecap=round />',min:[0,5,10,20]},N:{i:6,mark:'<path d="M15.500 5.500A9.500 9.500 0 1 0 24.500 18.500A8.500 8.500 0 0 1 15.500 5.500Z" fill="#fff"/>',min:[0,5,10,20]}},ORDER=[5,6,0,1,3,4,2],subOf=i=>Object.keys(SUB).find(k=>SUB[k].i===i)
 const PAW='<g fill="#fffaf0"><ellipse cx=50 cy=61 rx=15 ry=12 /><ellipse cx=30 cy=47 rx=6 ry=8 transform="rotate(-25 30 47)"/><ellipse cx=43 cy=37 rx=6 ry=8.5 /><ellipse cx=57 cy=37 rx=6 ry=8.5 /><ellipse cx=70 cy=47 rx=6 ry=8 transform="rotate(25 70 47)"/></g>'
 const medal=l=>`<svg class=medal viewBox="0 0 100 100" aria-hidden=true><circle cx=50 cy=50 r=42 fill="url(#metal${l})" stroke="url(#metal${l})" stroke-width=9 stroke-linecap=round stroke-dasharray=".4 10.6"/><circle cx=50 cy=50 r=36 fill=none stroke="#fffaf0" stroke-width=1.8 opacity=.85 />${PAW}</svg>`
 const tag=(k,l)=>`<svg class=tag viewBox="0 0 30 30" aria-hidden=true><circle cx=15 cy=15 r=14.5 fill="${['','#a5673b','#7d8b98','#b98320'][l]}"/>${SUB[k].mark[0]==='<'?SUB[k].mark:`<text x=15 y=21.5 text-anchor=middle font-size=18 font-weight=700 font-family=system-ui fill="#fff">${SUB[k].mark}</text>`}</svg>`
@@ -292,10 +296,10 @@ function drawLevels(fresh){
  const t=now(),monday=addDays(t,-((new Date(t+'T00:00:00Z').getUTCDay()+6)%7))
  const days=[];for(let d=monday;d<=t;d=addDays(d,1))days.push(d)
  const row=ks=>ks.map(k=>tiers(k,t,fresh)).join('')
- $('levels').innerHTML=row(['M','R']);$('levels2').innerHTML=row(['E','J'])
- const spent=Object.keys(SUB).map(k=>[k,minutesOf(k,days)]),sum=spent.reduce((n,x)=>n+x[1],0)
+ $('levels0').innerHTML=row(['S','N']);$('levels').innerHTML=row(['M','R']);$('levels2').innerHTML=row(['E','J'])
+ const spent=[['冥想',6,'S','N'],['運動',0,'M'],['閱讀',1,'R'],['英文',3,'E'],['日文',4,'J']].map(([n,i,...ks])=>[n,ks.reduce((m,k)=>m+minutesOf(k,days),0),i]),sum=spent.reduce((n,x)=>n+x[1],0)
  const most=Math.max(...spent.map(x=>x[1]))
- $('time').innerHTML='<h3>本週時間</h3>'+(sum?'<strong>'+long(sum)+'</strong>'+spent.map(([k,m])=>'<div style="--ink:'+inks[SUB[k].i]+';--w:'+m/most*100+'%"><em>'+names[SUB[k].i]+'</em><i></i><u>'+short(m)+'</u></div>').join(''):'<p>點章下面的金銀銅，時間就會加到這裡。</p>')
+ $('time').innerHTML='<h3>本週時間</h3>'+(sum?'<strong>'+long(sum)+'</strong>'+spent.map(([n,m,i])=>'<div style="--ink:'+inks[i]+';--w:'+m/most*100+'%"><em>'+n+'</em><i></i><u>'+short(m)+'</u></div>').join(''):'<p>點章下面的金銀銅，時間就會加到這裡。</p>')
 }
 function dropLevels(d,k){learn.filter(x=>x.startsWith(d+k)).forEach(x=>queueOp(x,0));learn=learn.filter(x=>!x.startsWith(d+k))}
 function setLearn(d,k,l){
@@ -329,15 +333,15 @@ function view(index,keep=false){
 }
 $('rules').onclick=()=>show(`<h2>一個習慣，一天一枚</h2><div id=guide>
 <h3>做到其中一個小例子，就能蓋章</h3>
-<p>運動　散步、伸展或重訓，當天加起來滿 5 分鐘。<br>閱讀　讀完 1 頁書，或一篇短文，電子書也算。<br>畫畫　畫 1 幅小塗鴉，或替舊畫加一處細節。臨摹、練習上色都算。<br>英文　出聲說 1 句完整英文。跟讀、回答問題、練簡報都算。<br>日文　唸出 1 句日文。讀例句、跟讀、練對話都算。</p>
+<p>運動　散步、伸展或重訓，當天加起來滿 5 分鐘。<br>閱讀　讀完 1 頁書，或一篇短文，電子書也算。<br>畫畫　畫 1 幅小塗鴉，或替舊畫加一處細節。臨摹、練習上色都算。<br>英文　出聲說 1 句完整英文。跟讀、回答問題、練簡報都算。<br>日文　唸出 1 句日文。讀例句、跟讀、練對話都算。<br>冥想　靜靜坐 1 分鐘，數呼吸、聽引導都算。早晨和夜間各一枚。過了 12 點才做的夜間冥想，可以到「整月」補蓋前一天。</p>
 <h3>想記時間，就選金銀銅</h3>
-<p>點章下面的獎章，章會一起蓋好，再點一次取消。<br>運動、閱讀　銅 15、銀 30、金 60 分鐘<br>英文　銅 15、銀 45、金 90 分鐘<br>日文　銅 10、銀 15、金 25 分鐘<br>選最接近的就好，時間會加進本週和整月。只做一點點、不選等級也算蓋章，不管哪一級都是 1 枚。</p>
+<p>點章下面的獎章，章會一起蓋好，再點一次取消。<br>早晨、夜間冥想　銅 5、銀 10、金 20 分鐘<br>運動、閱讀　銅 15、銀 30、金 60 分鐘<br>英文　銅 15、銀 45、金 90 分鐘<br>日文　銅 10、銀 15、金 25 分鐘<br>選最接近的就好，時間會加進本週和整月。只做一點點、不選等級也算蓋章，不管哪一級都是 1 枚。</p>
 <h3>同一件事也可以拿兩枚</h3>
-<p>例如讀完一頁英文書，還唸了一句，就能蓋閱讀和英文。一天最多 5 枚，同一類多做幾次仍是 1 枚。</p>
+<p>例如讀完一頁英文書，還唸了一句，就能蓋閱讀和英文。一天最多 7 枚，同一類多做幾次仍是 1 枚。</p>
 <h3>照自己的步調收集</h3>
 <p>蓋錯了，再按一次就能取消，貼紙數會跟著更新。按台北時間換日。忘記時到「整月」點日期補蓋，打開後左右滑可以換日期。休息不扣章。</p>
 <h3>連續天數</h3>
-<p>有蓋章的日子就算一天。五種章也各自計算，點一下可以看那一項的最長、累積和最近七天。休息一天不會中斷，7 天內可以用一次。真的斷了，最長紀錄和累積天數都會留著。</p>
+<p>有蓋章的日子就算一天。每一種章也各自計算，點一下可以看那一項的最長、累積和最近七天。休息一天不會中斷，7 天內可以用一次。真的斷了，最長紀錄和累積天數都會留著。</p>
 <h3>貼紙</h3>
 <p>每 8 枚換一張阿光貼紙，跨月繼續累積。28 款一般貼紙集滿一輪後，可以重複收藏。另有 9 款隱藏貼紙，在貼紙簿最後兩頁點問號看線索，不會用掉印章。</p></div>`)
 function shiftMonth(step){
@@ -360,7 +364,7 @@ $('medals').innerHTML=[3,2,1].map(l=>'<span>'+medal(l)+TIER[l]+' '+won[l]+'</spa
 let cells=Array.from('日一二三四五六',v=>'<span>'+v+'</span>').join('')+'<div></div>'.repeat(new Date(prefix+'-01T00:00:00Z').getUTCDay())
 for(let i=1;i<=new Date(Date.UTC(y,m,0)).getUTCDate();i++){
 let d=prefix+'-'+String(i).padStart(2,'0'),hits=names.map((_,k)=>k).filter(k=>set.has(d+k)),lv=k=>level(d,subOf(k))
-cells+='<button onclick="details(this.value)" value="'+d+'" aria-label="'+d+' '+hits.map(k=>names[k]+TIER[lv(k)]).join(' ')+'" aria-pressed="'+(day===d)+'" '+(d>now()?'disabled':'')+(d===now()?' aria-current="date"':'')+'>'+i+'<div class="marks '+(fresh&&fresh.startsWith(d)?'pop':'')+'">'+hits.map(k=>lv(k)?tag(subOf(k),lv(k)):seal(k)).join('')+'</div></button>'
+cells+='<button onclick="details(this.value)" value="'+d+'" aria-label="'+d+' '+hits.map(k=>names[k]+TIER[lv(k)]).join(' ')+'" aria-pressed="'+(day===d)+'" '+(d>now()?'disabled':'')+(d===now()?' aria-current="date"':'')+'>'+i+'<div class="marks'+(hits.length>4?' many':'')+(fresh&&fresh.startsWith(d)?' pop':'')+'">'+hits.map(k=>lv(k)?tag(subOf(k),lv(k)):seal(k)).join('')+'</div></button>'
 }
 $('calendar').innerHTML=cells
 $('note').textContent='點日期看明細或補蓋，休息日可以留白。選了等級的章會變成金、銀、銅色。'
@@ -370,9 +374,9 @@ $('daily').hidden=mode!==0;$('overview').hidden=mode!==1;$('book').hidden=mode!=
 ;['today','monthly','collection'].forEach((id,i)=>$(id).setAttribute('aria-pressed',i===mode))
 const t=now(),n=data.filter(a=>a.startsWith(t)).length
 $('heading').textContent=Number(t.slice(5,7))+' 月 '+Number(t.slice(8))+' 日　星期'+'日一二三四五六'[new Date(t+'T00:00:00Z').getUTCDay()]
-$('message').textContent=['今天想做哪一件小事？','今天收集了 1 枚章，這一枚就很棒。','今天收集了 2 枚章，兩件小事都記下來了。','今天收集了 3 枚章，阿光幫妳收好囉。','今天收集了 4 枚章，好充實的一天。','今天的 5 枚章都到齊了！'][n]
+$('message').textContent=['今天想做哪一件小事？','今天收集了 1 枚章，這一枚就很棒。','今天收集了 2 枚章，兩件小事都記下來了。','今天收集了 3 枚章，阿光幫妳收好囉。','今天收集了 4 枚章，好充實的一天。','今天收集了 5 枚章，阿光也替妳開心。','今天收集了 6 枚章，每件小事都算數。','今天的 7 枚章都到齊了！'][n]
 const face=names.map((x,i)=>{let done=data.includes(t+i),hit=done&&fresh===t+i;return `<button class="${hit?'hit':''}" aria-pressed="${done}" aria-label="${x}，${done?'已蓋章，再按一次取消':tips[i]+'，蓋章'}" style="--ink:${inks[i]};--bg:${bg[i]}" onclick="dayStamp(${i})">${done?inkMark(i,t)+(level(t,subOf(i))?medal(level(t,subOf(i))).replace('class=medal','class="medal got"'):''):`<div class="face">${seal(i)}${x}<span>${tips[i]}</span><b>＋ 蓋章</b></div>`}${hit?STAMPER:''}</button>`})
-$('cards').innerHTML=face[0]+face[1];$('cards2').innerHTML=face[3]+face[4];$('cards3').innerHTML=face[2]
+$('cards0').innerHTML=face[5]+face[6];$('cards').innerHTML=face[0]+face[1];$('cards2').innerHTML=face[3]+face[4];$('cards3').innerHTML=face[2]
 const got=data.length%8,recent=got?data.slice(-got):[]
 $('spots').innerHTML=Array.from({length:8},(_,i)=>i<got?'<div class="'+(fresh&&recent[i]===fresh?'new':'')+'" style="--ink:'+inks[+recent[i][10]]+'">'+seal(+recent[i][10])+'</div>':'<i class="'+(i===7?'gift':'')+'">'+(i===7?'?':i+1)+'</i>').join('')
 $('left').textContent='再 '+(8-got)+' 枚，換一張阿光貼紙'
@@ -494,7 +498,7 @@ function stamp(i){
 }
 $('backup').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify([...data,...learn])],{type:'application/json'}));a.download='Sunlight-'+now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
 $('restore').onclick=()=>$('file').click()
-$('file').onchange=async e=>{try{let arr=JSON.parse(await e.target.files[0].text());if(!Array.isArray(arr)||!arr.every(a=>typeof a==='string'&&/^\d{4}-\d\d-\d\d([0-4]|[EJMR][1-3])$/.test(a)&&a.slice(0,10)<=now()&&new Date(a.slice(0,10)).toISOString().startsWith(a.slice(0,10))))throw Error();arr.forEach(a=>data.includes(a)||learn.includes(a)||queueOp(a,1));data=[...new Set([...data,...arr.filter(a=>a.length===11)])];learn=[...new Set([...learn,...arr.filter(a=>a.length===12)])];p=undefined;save();draw();say('已合併紀錄')}catch{say('請選擇集章冊的備份檔')}e.target.value=''}
+$('file').onchange=async e=>{try{let arr=JSON.parse(await e.target.files[0].text());if(!Array.isArray(arr)||!arr.every(a=>typeof a==='string'&&/^\d{4}-\d\d-\d\d([0-6]|[EJMRNS][1-3])$/.test(a)&&a.slice(0,10)<=now()&&new Date(a.slice(0,10)).toISOString().startsWith(a.slice(0,10))))throw Error();arr.forEach(a=>data.includes(a)||learn.includes(a)||queueOp(a,1));data=[...new Set([...data,...arr.filter(a=>a.length===11)])];learn=[...new Set([...learn,...arr.filter(a=>a.length===12)])];p=undefined;save();draw();say('已合併紀錄')}catch{say('請選擇集章冊的備份檔')}e.target.value=''}
 // ---- 雲端同步（放在 Cloudflare 時才會啟用，直接開檔案就是單機版）----
 // 還沒送出的變更記在 queue，斷線也能蓋章，連上後補傳
 const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{return null}}
